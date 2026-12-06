@@ -4,11 +4,9 @@
     "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2503622437",
     "repo_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal",
     "banner": "https://images.steamusercontent.com/ugc/16705179691990913665/8391C9CC390A0FA349F1343BB1C03E3A5B397CC7/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [
-      "https://www.youtube.com/watch?v=nI8_eijwkhs"
-    ],
+    "videos": [],
     "highlight": true,
-    "subs": 2820651,
+    "subs": 2820641,
     "github": {
       "openIssues": 2,
       "stars": 40,
@@ -22,7 +20,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2006946285955965520/F1B969816DF9BDB7EF43BDD2345BA1045BEA895F/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 2731005,
+    "subs": 2731280,
     "github": {
       "openIssues": 0,
       "stars": 1,
@@ -39,7 +37,7 @@
       "https://www.youtube.com/watch?v=71Lr4EvoS0A"
     ],
     "highlight": true,
-    "subs": 1821608,
+    "subs": 1821963,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -53,11 +51,25 @@
     "banner": "https://images.steamusercontent.com/ugc/2309850777980786564/F2B3856AFCDF92497DA9AA75094739B9BEEC9656/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 1797130,
+    "subs": 1796971,
     "github": {
       "openIssues": 0,
       "stars": 4,
       "forks": 2
+    }
+  },
+  {
+    "name": "[B41] Expanded Helicopter Events",
+    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2458631365",
+    "repo_url": "https://github.com/TEHE-Studios/ExpandedHelicopterEvents",
+    "banner": "https://images.steamusercontent.com/ugc/13646860439632559513/57112E1D3441586768CECC75B31676F07E2C5EB8/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
+    "videos": [],
+    "highlight": true,
+    "subs": 1195836,
+    "github": {
+      "openIssues": 1,
+      "stars": 1,
+      "forks": 0
     }
   },
   {
@@ -67,7 +79,7 @@
     "banner": "https://images.steamusercontent.com/ugc/1764816200834819970/142FBDDE34D5DEBFD6C4D914910ACD4F15399EE4/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 1152586,
+    "subs": 1152585,
     "github": {
       "openIssues": 1,
       "stars": 4,
@@ -81,7 +93,7 @@
     "banner": "https://images.steamusercontent.com/ugc/1861691636112312841/533F7686E786B637AD0E92965F87BA061BE297D8/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 396343,
+    "subs": 396313,
     "github": {
       "openIssues": 0,
       "stars": 2,
@@ -95,7 +107,7 @@
     "banner": "https://images.steamusercontent.com/ugc/13448768689440125669/34904FF018E932438B2DEF510D0DEAB248B49FC5/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 367743,
+    "subs": 367719,
     "github": {
       "openIssues": 0,
       "stars": 1,
@@ -109,7 +121,7 @@
     "banner": "https://images.steamusercontent.com/ugc/1758065677814333406/0633DAD118CAF53A10331E00D973B2F22EA1B6A0/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 247494,
+    "subs": 247473,
     "github": {
       "openIssues": 11,
       "stars": 14,
@@ -123,7 +135,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2033973595274656190/CF275949E8F421EC80A5CF634139E25288C4F36F/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 225249,
+    "subs": 225211,
     "github": {
       "openIssues": 1,
       "stars": 1,
@@ -137,7 +149,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2145461285230376569/AA3CF1A8351673341BA002CE10B1D52FE2C3124C/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 140975,
+    "subs": 140964,
     "github": {
       "openIssues": 13,
       "stars": 5,
@@ -151,7 +163,7 @@
     "banner": "https://images.steamusercontent.com/ugc/10109910716411181712/BAF94E17C7BC7ADA4C14EE4CD8154A0F480980CA/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 90216,
+    "subs": 90199,
     "github": {
       "openIssues": 0,
       "stars": 3,
@@ -167,7 +179,7 @@
       "https://www.youtube.com/watch?v=zV8ekZ4jKnA"
     ],
     "highlight": true,
-    "subs": 86104,
+    "subs": 86094,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -183,7 +195,7 @@
       "https://www.youtube.com/watch?v=FlZOy0uUjR0"
     ],
     "highlight": true,
-    "subs": 61110,
+    "subs": 61103,
     "github": {
       "openIssues": 2,
       "stars": 0,
@@ -197,7 +209,7 @@
     "banner": "https://images.steamusercontent.com/ugc/1768246627212185205/D5ADEC6150B8ABA2AAD3CAC8486E8BE3EA727415/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 60309,
+    "subs": 60289,
     "github": {
       "openIssues": 10,
       "stars": 3,
@@ -211,7 +223,7 @@
     "banner": "https://images.steamusercontent.com/ugc/1751357494167700890/88AF0DB98E332AB7F16AA8DA242254164BD1CD9A/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 52613,
+    "subs": 52612,
     "github": {
       "openIssues": 0,
       "stars": 2,
@@ -225,7 +237,7 @@
     "banner": "https://images.steamusercontent.com/ugc/17650932940826766439/3DEDE940B74179F36AD062998116445D0486771E/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": true,
-    "subs": 42632,
+    "subs": 42631,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -239,7 +251,7 @@
     "banner": "https://images.steamusercontent.com/ugc/10079603223368186333/B551895D1EB7850E3761675F2EEF6AD40DD75088/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 40118,
+    "subs": 40109,
     "github": {
       "openIssues": 0,
       "stars": 1,
@@ -253,7 +265,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2309845613228087388/5A6E1A5C64483A8233E67C2EC8E40414A52B8AD6/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 34504,
+    "subs": 34499,
     "github": {
       "openIssues": 1,
       "stars": 0,
@@ -267,7 +279,7 @@
     "banner": "",
     "videos": [],
     "highlight": false,
-    "subs": 34385,
+    "subs": 34379,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -281,7 +293,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2533907488990539423/F760F5AB72DDB51B5AA8A54CBFF9D92DA4C461DC/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 29344,
+    "subs": 29339,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -295,7 +307,7 @@
     "banner": "https://images.steamusercontent.com/ugc/1861692057096074506/D2F9C5A8FD0DA70EE4855865E73AA02D39A8D7BD/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 29294,
+    "subs": 29290,
     "github": {
       "openIssues": 0,
       "stars": 2,
@@ -309,7 +321,7 @@
     "banner": "https://images.steamusercontent.com/ugc/18249310082115717911/C8679F4BAF2074DCDDBFBE8D49DC6DB656BB35A9/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 26809,
+    "subs": 26803,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -323,7 +335,7 @@
     "banner": "https://images.steamusercontent.com/ugc/24308212284279713/2F3DFA7C03697A6A5D347108271ACF612FA9D035/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 23098,
+    "subs": 23096,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -339,7 +351,7 @@
       "https://www.youtube.com/watch?v=JfpBsauROfQ"
     ],
     "highlight": false,
-    "subs": 18167,
+    "subs": 18166,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -353,7 +365,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2308722341792467910/82FCC838F60CD883CA6E4731C3581E2B43023A2F/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 18157,
+    "subs": 18153,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -367,7 +379,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2372903075419608712/269EC1B0406B407ABF3E458E0645B241AF6ECF3C/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 16152,
+    "subs": 16149,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -383,7 +395,7 @@
       "https://www.youtube.com/watch?v=hzeNp6pneh4"
     ],
     "highlight": false,
-    "subs": 8357,
+    "subs": 8354,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -397,7 +409,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2533907488983612331/BA28B22383CFE1F2D22344886F55B31CFF649E03/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 7011,
+    "subs": 7010,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -411,10 +423,24 @@
     "banner": "https://images.steamusercontent.com/ugc/2491134695819138510/C793FB05D6A42F5B1F7BC00AE38D3016E831CB76/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 6641,
+    "subs": 6637,
     "github": {
       "openIssues": 0,
       "stars": 0,
+      "forks": 0
+    }
+  },
+  {
+    "name": "Bard to the Bone",
+    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3484029638",
+    "repo_url": "https://github.com/Chuckleberry-Finn/Bard-To-The-Bone",
+    "banner": "https://images.steamusercontent.com/ugc/11064800924760489025/5C7CAAD0A5C63DD9FAC4277C0ED3EA745F9FBB0A/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
+    "videos": [],
+    "highlight": true,
+    "subs": 5928,
+    "github": {
+      "openIssues": 1,
+      "stars": 1,
       "forks": 0
     }
   },
@@ -425,7 +451,7 @@
     "banner": "",
     "videos": [],
     "highlight": false,
-    "subs": 5855,
+    "subs": 5852,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -439,7 +465,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2547430415543462780/F616FD889BD0BA84332C4A2C7171B4523DF6E9C2/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 5713,
+    "subs": 5711,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -480,11 +506,11 @@
     "repo_url": "https://github.com/Chuckleberry-Finn/PZLastStandTogether",
     "banner": "https://images.steamusercontent.com/ugc/16266610305618195764/D30F244DD0155D56464682C7D425AC6B87091F34/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [
-      "https://www.youtube.com/watch?v=Wt_a9fv_0N0",
-      "https://www.youtube.com/watch?v=W9Rju0MTJuQ"
+      "https://www.youtube.com/watch?v=W9Rju0MTJuQ",
+      "https://www.youtube.com/watch?v=Wt_a9fv_0N0"
     ],
     "highlight": true,
-    "subs": 4967,
+    "subs": 4963,
     "github": {
       "openIssues": 0,
       "stars": 1,
@@ -498,7 +524,7 @@
     "banner": "",
     "videos": [],
     "highlight": false,
-    "subs": 4638,
+    "subs": 4636,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -540,7 +566,7 @@
     "banner": "https://images.steamusercontent.com/ugc/2512530513864867928/62DFCAEDDC6C145FD504D91B682913B870C15F5C/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
     "videos": [],
     "highlight": false,
-    "subs": 3038,
+    "subs": 3037,
     "github": {
       "openIssues": 0,
       "stars": 1,
@@ -554,7 +580,7 @@
     "banner": "",
     "videos": [],
     "highlight": false,
-    "subs": 2962,
+    "subs": 2961,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -587,6 +613,20 @@
       "openIssues": 1,
       "stars": 0,
       "forks": 1
+    }
+  },
+  {
+    "name": "Roll-Command-Plus",
+    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3003095456",
+    "repo_url": "https://github.com/Chuckleberry-Finn/roll-command-plus",
+    "banner": "https://images.steamusercontent.com/ugc/2052001304437082129/AFD12138A05EE37617A2B90201EF994DD05DE2BB/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
+    "videos": [],
+    "highlight": false,
+    "subs": 920,
+    "github": {
+      "openIssues": 0,
+      "stars": 0,
+      "forks": 0
     }
   },
   {
@@ -629,32 +669,6 @@
       "openIssues": 0,
       "stars": 1,
       "forks": 1
-    }
-  },
-  {
-    "name": "ExpandedHelicopterEvents",
-    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2458631365",
-    "repo_url": "https://github.com/TEHE-Studios/ExpandedHelicopterEvents",
-    "banner": "https://images.steamusercontent.com/ugc/13646860439632559513/57112E1D3441586768CECC75B31676F07E2C5EB8/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [],
-    "highlight": true,
-    "github": {
-      "openIssues": 1,
-      "stars": 1,
-      "forks": 0
-    }
-  },
-  {
-    "name": "Bard-To-The-Bone",
-    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3484029638",
-    "repo_url": "https://github.com/Chuckleberry-Finn/Bard-To-The-Bone",
-    "banner": "https://images.steamusercontent.com/ugc/11064800924760489025/5C7CAAD0A5C63DD9FAC4277C0ED3EA745F9FBB0A/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [],
-    "highlight": true,
-    "github": {
-      "openIssues": 1,
-      "stars": 1,
-      "forks": 0
     }
   }
 ]
