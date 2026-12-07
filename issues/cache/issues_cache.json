@@ -1,179 +1,15 @@
 {
-  "Chuckleberry-Finn/Skill-Recovery-Journal": {
-    "issues": [
-      {
-        "number": 164,
-        "title": "[Bug] Crafting title is odd, recipe is requiring materials to craft, even set to blank",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/164",
-        "created_at": "2026-11-18T16:58:15Z",
-        "user": {
-          "login": "psyrox2k"
-        },
-        "labels": []
-      },
-      {
-        "number": 163,
-        "title": "[Bug] Skill journal won't transcribe Agriculture, Running, or cooking skills.",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/163",
-        "created_at": "2026-10-31T12:44:32Z",
-        "user": {
-          "login": "chuck-s-assistant[bot]"
-        },
-        "labels": [
-          {
-            "name": "bug",
-            "color": "d73a4a"
-          }
-        ]
-      },
-      {
-        "number": 162,
-        "title": "[Feature] Better Item Info",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/162",
-        "created_at": "2026-10-29T00:21:33Z",
-        "user": {
-          "login": "chuck-s-assistant[bot]"
-        },
-        "labels": [
-          {
-            "name": "enhancement",
-            "color": "a2eeef"
-          }
-        ]
-      },
-      {
-        "number": 161,
-        "title": "[Bug] [BUG] Skill recovery journal XP vanishing when going to read.",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/161",
-        "created_at": "2026-10-27T18:51:21Z",
-        "user": {
-          "login": "chuck-s-assistant[bot]"
-        },
-        "labels": [
-          {
-            "name": "bug",
-            "color": "d73a4a"
-          }
-        ]
-      },
-      {
-        "number": 160,
-        "title": "[Bug] Reading skill recovery journal does not recover EXP",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/160",
-        "created_at": "2026-10-25T19:17:20Z",
-        "user": {
-          "login": "chuck-s-assistant[bot]"
-        },
-        "labels": [
-          {
-            "name": "bug",
-            "color": "d73a4a"
-          }
-        ]
-      },
-      {
-        "number": 159,
-        "title": "[Bug] PercentageRecovery Settings ignored",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/159",
-        "created_at": "2026-10-25T04:21:11Z",
-        "user": {
-          "login": "chuck-s-assistant[bot]"
-        },
-        "labels": [
-          {
-            "name": "bug",
-            "color": "d73a4a"
-          }
-        ]
-      },
-      {
-        "number": 158,
-        "title": "[Bug] Transcribe Feature Not Working",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/158",
-        "created_at": "2026-10-21T23:53:57Z",
-        "user": {
-          "login": "chuck-s-assistant[bot]"
-        },
-        "labels": [
-          {
-            "name": "bug",
-            "color": "d73a4a"
-          }
-        ]
-      },
-      {
-        "number": 156,
-        "title": "[Bug] Cannot transcribe a chunk of exp into journal",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/156",
-        "created_at": "2026-10-04T10:56:15Z",
-        "user": {
-          "login": "MaulanaN"
-        },
-        "labels": []
-      },
-      {
-        "number": 155,
-        "title": "[Bug] red untranscribed xp bar is innacurate depending on profession or traits",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/155",
-        "created_at": "2026-09-10T09:24:10Z",
-        "user": {
-          "login": "chuck-s-assistant[bot]"
-        },
-        "labels": [
-          {
-            "name": "bug",
-            "color": "d73a4a"
-          }
-        ]
-      },
-      {
-        "number": 154,
-        "title": "[Bug] Non-ASCII ledger IDs do not round-trip under Kahlua; duplicate JSON keys can overwrite XP",
-        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/154",
-        "created_at": "2026-09-09T17:29:57Z",
-        "user": {
-          "login": "Minidoracat"
-        },
-        "labels": []
-      }
-    ],
-    "timestamp": "2026-12-06T13:50:30.216554Z"
-  },
   "Chuckleberry-Finn/errorMagnifier": {
     "issues": [],
-    "timestamp": "2026-12-06T13:50:30.603781Z"
+    "timestamp": "2026-12-07T00:51:48.414232Z"
   },
   "Chuckleberry-Finn/moddingAlertSystem": {
     "issues": [],
-    "timestamp": "2026-12-06T13:50:31.008954Z"
+    "timestamp": "2026-12-07T00:51:48.766956Z"
   },
   "Chuckleberry-Finn/EasyConfigChucked": {
     "issues": [],
-    "timestamp": "2026-12-06T13:50:31.383505Z"
-  },
-  "TEHE-Studios/ExpandedHelicopterEvents": {
-    "issues": [
-      {
-        "number": 1,
-        "title": "TODO",
-        "html_url": "https://github.com/TEHE-Studios/ExpandedHelicopterEvents/issues/1",
-        "created_at": "2021-04-19T12:59:09Z",
-        "user": {
-          "login": "Chuckleberry-Finn"
-        },
-        "labels": [
-          {
-            "name": "documentation",
-            "color": "0075ca"
-          },
-          {
-            "name": "idea",
-            "color": "a2eeef"
-          }
-        ]
-      }
-    ],
-    "timestamp": "2026-12-06T13:50:31.882151Z"
+    "timestamp": "2026-12-07T00:51:49.086479Z"
   },
   "Chuckleberry-Finn/SwapIt": {
     "issues": [
@@ -218,41 +54,11 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-06T13:50:32.338239Z"
+    "timestamp": "2026-12-07T00:51:49.510996Z"
   },
   "Chuckleberry-Finn/You-Drive-I-Sleep": {
     "issues": [],
-    "timestamp": "2026-12-06T13:50:32.729990Z"
-  },
-  "Chuckleberry-Finn/Night-Vision-Chucked": {
-    "issues": [
-      {
-        "number": 5,
-        "title": "[Bug] Kicked from Multiplayer server when placing battery in NVG device.",
-        "html_url": "https://github.com/Chuckleberry-Finn/Night-Vision-Chucked/issues/5",
-        "created_at": "2026-10-04T06:18:07Z",
-        "user": {
-          "login": "Silencer-Dev"
-        },
-        "labels": []
-      },
-      {
-        "number": 4,
-        "title": "[Bug] Unable to wear Luthex watch and Signet ring",
-        "html_url": "https://github.com/Chuckleberry-Finn/Night-Vision-Chucked/issues/4",
-        "created_at": "2026-09-06T15:13:30Z",
-        "user": {
-          "login": "chuck-s-assistant[bot]"
-        },
-        "labels": [
-          {
-            "name": "bug",
-            "color": "d73a4a"
-          }
-        ]
-      }
-    ],
-    "timestamp": "2026-12-06T13:50:33.228383Z"
+    "timestamp": "2026-12-07T00:51:49.817134Z"
   },
   "Chuckleberry-Finn/zomboid-cnd-speech": {
     "issues": [
@@ -347,22 +153,7 @@
         ]
       }
     ],
-    "timestamp": "2026-12-06T13:50:33.726668Z"
-  },
-  "Chuckleberry-Finn/MGRS-FMCCYAYFGLE": {
-    "issues": [
-      {
-        "number": 2,
-        "title": "Sandbox vars not changing.",
-        "html_url": "https://github.com/Chuckleberry-Finn/MGRS-FMCCYAYFGLE/issues/2",
-        "created_at": "2024-01-18T00:09:52Z",
-        "user": {
-          "login": "HousehusbandWorkshop"
-        },
-        "labels": []
-      }
-    ],
-    "timestamp": "2026-12-06T13:50:34.181535Z"
+    "timestamp": "2026-12-07T00:51:50.500079Z"
   },
   "Chuckleberry-Finn/game-night": {
     "issues": [
@@ -517,15 +308,15 @@
         ]
       }
     ],
-    "timestamp": "2026-12-06T13:50:34.744997Z"
+    "timestamp": "2026-12-07T00:51:50.962263Z"
   },
   "Chuckleberry-Finn/Named-Literature": {
     "issues": [],
-    "timestamp": "2026-12-06T13:50:35.117901Z"
+    "timestamp": "2026-12-07T00:51:51.280870Z"
   },
   "Chuckleberry-Finn/Zombies-Hear-Your-Microphone": {
     "issues": [],
-    "timestamp": "2026-12-06T13:50:35.499931Z"
+    "timestamp": "2026-12-07T00:51:51.570268Z"
   },
   "Chuckleberry-Finn/interactive-tailoring": {
     "issues": [
@@ -540,7 +331,372 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-06T13:50:35.973642Z"
+    "timestamp": "2026-12-07T00:51:51.938956Z"
+  },
+  "Chuckleberry-Finn/RebalancedCalorieBurning": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:52.264366Z"
+  },
+  "Chuckleberry-Finn/aprilFoolsPZ2024": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:52.556707Z"
+  },
+  "Chuckleberry-Finn/zone-api-chucked": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:52.837016Z"
+  },
+  "Chuckleberry-Finn/ZombieZones": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "Add indicator to alert players when entering/inside of zones.",
+        "html_url": "https://github.com/Chuckleberry-Finn/ZombieZones/issues/1",
+        "created_at": "2024-10-09T13:46:54Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-07T00:51:53.302212Z"
+  },
+  "Chuckleberry-Finn/Display-Roles-In-Chat": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:53.595575Z"
+  },
+  "Chuckleberry-Finn/zomboidPaper": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:53.909471Z"
+  },
+  "Chuckleberry-Finn/Tuck-and-Roll": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:54.249498Z"
+  },
+  "Chuckleberry-Finn/zombies-trip-over-zombies": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:54.540296Z"
+  },
+  "Chuckleberry-Finn/Game-night---Battleship": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:54.826957Z"
+  },
+  "Chuckleberry-Finn/GameNight-OneBulletGame": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:55.099004Z"
+  },
+  "Chuckleberry-Finn/gameNightDominos": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:55.404725Z"
+  },
+  "Chuckleberry-Finn/gameNightDND": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:55.705846Z"
+  },
+  "Chuckleberry-Finn/gameNight-Whodunit": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:55.964567Z"
+  },
+  "Chuckleberry-Finn/gameNightCyberPunk": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:56.475038Z"
+  },
+  "Chuckleberry-Finn/game-night-spiffoTC": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:56.756972Z"
+  },
+  "Chuckleberry-Finn/ZombiesDropGames": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:57.067773Z"
+  },
+  "Chuckleberry-Finn/Carjacking": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:57.344737Z"
+  },
+  "Chuckleberry-Finn/PZLastStandTogether": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "[Bug] Not working in MP",
+        "html_url": "https://github.com/Chuckleberry-Finn/PZLastStandTogether/issues/1",
+        "created_at": "2026-06-09T12:01:15Z",
+        "user": {
+          "login": "thehalfmann"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-07T00:51:57.732018Z"
+  },
+  "Chuckleberry-Finn/NoDamageFromTrees": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:58.029605Z"
+  },
+  "Chuckleberry-Finn/gameNight-covertNames": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:58.284654Z"
+  },
+  "Chuckleberry-Finn/AutoEat": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:58.614322Z"
+  },
+  "Chuckleberry-Finn/gameNight-americana": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:58.999380Z"
+  },
+  "Chuckleberry-Finn/pz-factionBanking": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:51:59.266627Z"
+  },
+  "Chuckleberry-Finn/Vanilla-Weapons-Expanded": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "Fix In-Hand Orientation For Some Weapons",
+        "html_url": "https://github.com/Chuckleberry-Finn/Vanilla-Weapons-Expanded/issues/1",
+        "created_at": "2021-06-04T12:04:56Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-07T00:51:59.655270Z"
+  },
+  "Chuckleberry-Finn/proximity-invites": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "Invite Distance",
+        "html_url": "https://github.com/Chuckleberry-Finn/proximity-invites/issues/1",
+        "created_at": "2024-12-31T00:29:47Z",
+        "user": {
+          "login": "RegulaPlayer"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-07T00:52:00.048818Z"
+  },
+  "Chuckleberry-Finn/roll-command-plus": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:52:00.349096Z"
+  },
+  "Chuckleberry-Finn/Aint-Trippin-Just-Sprintin": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:52:00.642299Z"
+  },
+  "Chuckleberry-Finn/containerLockout": {
+    "issues": [],
+    "timestamp": "2026-12-07T00:52:00.994949Z"
+  },
+  "TEHE-Studios/ExpandedHelicopterEvents": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "TODO",
+        "html_url": "https://github.com/TEHE-Studios/ExpandedHelicopterEvents/issues/1",
+        "created_at": "2021-04-19T12:59:09Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": [
+          {
+            "name": "documentation",
+            "color": "0075ca"
+          },
+          {
+            "name": "idea",
+            "color": "a2eeef"
+          }
+        ]
+      }
+    ],
+    "timestamp": "2026-12-07T00:52:01.328772Z"
+  },
+  "Chuckleberry-Finn/Bard-To-The-Bone": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "TODO: Art, Models, Animations, Sounds, and more",
+        "html_url": "https://github.com/Chuckleberry-Finn/Bard-To-The-Bone/issues/1",
+        "created_at": "2025-04-25T20:22:38Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-07T00:52:01.730351Z"
+  },
+  "Chuckleberry-Finn/Skill-Recovery-Journal": {
+    "issues": [
+      {
+        "number": 164,
+        "title": "[Bug] Crafting title is odd, recipe is requiring materials to craft, even set to blank",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/164",
+        "created_at": "2026-11-18T16:58:15Z",
+        "user": {
+          "login": "psyrox2k"
+        },
+        "labels": []
+      },
+      {
+        "number": 163,
+        "title": "[Bug] Skill journal won't transcribe Agriculture, Running, or cooking skills.",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/163",
+        "created_at": "2026-10-31T12:44:32Z",
+        "user": {
+          "login": "chuck-s-assistant[bot]"
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "color": "d73a4a"
+          }
+        ]
+      },
+      {
+        "number": 162,
+        "title": "[Feature] Better Item Info",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/162",
+        "created_at": "2026-10-29T00:21:33Z",
+        "user": {
+          "login": "chuck-s-assistant[bot]"
+        },
+        "labels": [
+          {
+            "name": "enhancement",
+            "color": "a2eeef"
+          }
+        ]
+      },
+      {
+        "number": 161,
+        "title": "[Bug] [BUG] Skill recovery journal XP vanishing when going to read.",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/161",
+        "created_at": "2026-10-27T18:51:21Z",
+        "user": {
+          "login": "chuck-s-assistant[bot]"
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "color": "d73a4a"
+          }
+        ]
+      },
+      {
+        "number": 160,
+        "title": "[Bug] Reading skill recovery journal does not recover EXP",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/160",
+        "created_at": "2026-10-25T19:17:20Z",
+        "user": {
+          "login": "chuck-s-assistant[bot]"
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "color": "d73a4a"
+          }
+        ]
+      },
+      {
+        "number": 159,
+        "title": "[Bug] PercentageRecovery Settings ignored",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/159",
+        "created_at": "2026-10-25T04:21:11Z",
+        "user": {
+          "login": "chuck-s-assistant[bot]"
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "color": "d73a4a"
+          }
+        ]
+      },
+      {
+        "number": 158,
+        "title": "[Bug] Transcribe Feature Not Working",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/158",
+        "created_at": "2026-10-21T23:53:57Z",
+        "user": {
+          "login": "chuck-s-assistant[bot]"
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "color": "d73a4a"
+          }
+        ]
+      },
+      {
+        "number": 156,
+        "title": "[Bug] Cannot transcribe a chunk of exp into journal",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/156",
+        "created_at": "2026-10-04T10:56:15Z",
+        "user": {
+          "login": "MaulanaN"
+        },
+        "labels": []
+      },
+      {
+        "number": 155,
+        "title": "[Bug] red untranscribed xp bar is innacurate depending on profession or traits",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/155",
+        "created_at": "2026-09-10T09:24:10Z",
+        "user": {
+          "login": "chuck-s-assistant[bot]"
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "color": "d73a4a"
+          }
+        ]
+      },
+      {
+        "number": 154,
+        "title": "[Bug] Non-ASCII ledger IDs do not round-trip under Kahlua; duplicate JSON keys can overwrite XP",
+        "html_url": "https://github.com/Chuckleberry-Finn/Skill-Recovery-Journal/issues/154",
+        "created_at": "2026-09-09T17:29:57Z",
+        "user": {
+          "login": "Minidoracat"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-07T00:52:02.240540Z"
+  },
+  "Chuckleberry-Finn/Night-Vision-Chucked": {
+    "issues": [
+      {
+        "number": 5,
+        "title": "[Bug] Kicked from Multiplayer server when placing battery in NVG device.",
+        "html_url": "https://github.com/Chuckleberry-Finn/Night-Vision-Chucked/issues/5",
+        "created_at": "2026-10-04T06:18:07Z",
+        "user": {
+          "login": "Silencer-Dev"
+        },
+        "labels": []
+      },
+      {
+        "number": 4,
+        "title": "[Bug] Unable to wear Luthex watch and Signet ring",
+        "html_url": "https://github.com/Chuckleberry-Finn/Night-Vision-Chucked/issues/4",
+        "created_at": "2026-09-06T15:13:30Z",
+        "user": {
+          "login": "chuck-s-assistant[bot]"
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "color": "d73a4a"
+          }
+        ]
+      }
+    ],
+    "timestamp": "2026-12-07T00:52:02.674152Z"
   },
   "Chuckleberry-Finn/pz-shops": {
     "issues": [
@@ -660,189 +816,21 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-06T13:50:36.548246Z"
+    "timestamp": "2026-12-07T00:52:03.144894Z"
   },
-  "Chuckleberry-Finn/RebalancedCalorieBurning": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:36.959771Z"
-  },
-  "Chuckleberry-Finn/aprilFoolsPZ2024": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:37.373386Z"
-  },
-  "Chuckleberry-Finn/zone-api-chucked": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:37.709334Z"
-  },
-  "Chuckleberry-Finn/ZombieZones": {
+  "Chuckleberry-Finn/MGRS-FMCCYAYFGLE": {
     "issues": [
       {
-        "number": 1,
-        "title": "Add indicator to alert players when entering/inside of zones.",
-        "html_url": "https://github.com/Chuckleberry-Finn/ZombieZones/issues/1",
-        "created_at": "2024-10-09T13:46:54Z",
+        "number": 2,
+        "title": "Sandbox vars not changing.",
+        "html_url": "https://github.com/Chuckleberry-Finn/MGRS-FMCCYAYFGLE/issues/2",
+        "created_at": "2024-01-18T00:09:52Z",
         "user": {
-          "login": "Chuckleberry-Finn"
+          "login": "HousehusbandWorkshop"
         },
         "labels": []
       }
     ],
-    "timestamp": "2026-12-06T13:50:38.157055Z"
-  },
-  "Chuckleberry-Finn/Display-Roles-In-Chat": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:38.530363Z"
-  },
-  "Chuckleberry-Finn/zomboidPaper": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:38.922131Z"
-  },
-  "Chuckleberry-Finn/Tuck-and-Roll": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:39.341982Z"
-  },
-  "Chuckleberry-Finn/zombies-trip-over-zombies": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:39.719996Z"
-  },
-  "Chuckleberry-Finn/Game-night---Battleship": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:40.136473Z"
-  },
-  "Chuckleberry-Finn/GameNight-OneBulletGame": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:40.527665Z"
-  },
-  "Chuckleberry-Finn/gameNightDominos": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:40.896420Z"
-  },
-  "Chuckleberry-Finn/gameNightDND": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:41.316714Z"
-  },
-  "Chuckleberry-Finn/gameNight-Whodunit": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:41.688663Z"
-  },
-  "Chuckleberry-Finn/gameNightCyberPunk": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:42.066242Z"
-  },
-  "Chuckleberry-Finn/game-night-spiffoTC": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:42.438354Z"
-  },
-  "Chuckleberry-Finn/Bard-To-The-Bone": {
-    "issues": [
-      {
-        "number": 1,
-        "title": "TODO: Art, Models, Animations, Sounds, and more",
-        "html_url": "https://github.com/Chuckleberry-Finn/Bard-To-The-Bone/issues/1",
-        "created_at": "2025-04-25T20:22:38Z",
-        "user": {
-          "login": "Chuckleberry-Finn"
-        },
-        "labels": []
-      }
-    ],
-    "timestamp": "2026-12-06T13:50:42.882095Z"
-  },
-  "Chuckleberry-Finn/big-bad-beavers-berserk": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:43.254021Z"
-  },
-  "Chuckleberry-Finn/ZombiesDropGames": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:43.680062Z"
-  },
-  "Chuckleberry-Finn/game-night-Yu-Spiff-oh": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:44.085330Z"
-  },
-  "Chuckleberry-Finn/Carjacking": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:44.523840Z"
-  },
-  "Chuckleberry-Finn/PZLastStandTogether": {
-    "issues": [
-      {
-        "number": 1,
-        "title": "[Bug] Not working in MP",
-        "html_url": "https://github.com/Chuckleberry-Finn/PZLastStandTogether/issues/1",
-        "created_at": "2026-06-09T12:01:15Z",
-        "user": {
-          "login": "thehalfmann"
-        },
-        "labels": []
-      }
-    ],
-    "timestamp": "2026-12-06T13:50:45.020216Z"
-  },
-  "Chuckleberry-Finn/NoDamageFromTrees": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:45.408323Z"
-  },
-  "Chuckleberry-Finn/gameNight-covertNames": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:45.808197Z"
-  },
-  "Chuckleberry-Finn/AutoEat": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:46.202498Z"
-  },
-  "Chuckleberry-Finn/gameNight-americana": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:46.581064Z"
-  },
-  "Chuckleberry-Finn/pz-factionBanking": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:46.984924Z"
-  },
-  "Chuckleberry-Finn/Vanilla-Weapons-Expanded": {
-    "issues": [
-      {
-        "number": 1,
-        "title": "Fix In-Hand Orientation For Some Weapons",
-        "html_url": "https://github.com/Chuckleberry-Finn/Vanilla-Weapons-Expanded/issues/1",
-        "created_at": "2021-06-04T12:04:56Z",
-        "user": {
-          "login": "Chuckleberry-Finn"
-        },
-        "labels": []
-      }
-    ],
-    "timestamp": "2026-12-06T13:50:47.426249Z"
-  },
-  "Chuckleberry-Finn/proximity-invites": {
-    "issues": [
-      {
-        "number": 1,
-        "title": "Invite Distance",
-        "html_url": "https://github.com/Chuckleberry-Finn/proximity-invites/issues/1",
-        "created_at": "2024-12-31T00:29:47Z",
-        "user": {
-          "login": "RegulaPlayer"
-        },
-        "labels": []
-      }
-    ],
-    "timestamp": "2026-12-06T13:50:47.886373Z"
-  },
-  "Chuckleberry-Finn/roll-command-plus": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:48.248950Z"
-  },
-  "Chuckleberry-Finn/Aint-Trippin-Just-Sprintin": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:48.625478Z"
-  },
-  "Chuckleberry-Finn/Dynamic-Weapon-Endurance-Modifier": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:49.027758Z"
-  },
-  "Chuckleberry-Finn/containerLockout": {
-    "issues": [],
-    "timestamp": "2026-12-06T13:50:49.427537Z"
+    "timestamp": "2026-12-07T00:52:03.543924Z"
   }
 }
