@@ -137,19 +137,19 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:29.094897Z"
+    "timestamp": "2026-12-18T01:01:25.012861Z"
   },
   "Chuckleberry-Finn/errorMagnifier": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:29.418221Z"
+    "timestamp": "2026-12-18T01:01:25.388217Z"
   },
   "Chuckleberry-Finn/moddingAlertSystem": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:29.637054Z"
+    "timestamp": "2026-12-18T01:01:25.747160Z"
   },
   "Chuckleberry-Finn/EasyConfigChucked": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:29.960397Z"
+    "timestamp": "2026-12-18T01:01:26.090543Z"
   },
   "TEHE-Studios/ExpandedHelicopterEvents": {
     "issues": [
@@ -188,7 +188,7 @@
         ]
       }
     ],
-    "timestamp": "2026-12-17T20:37:30.386200Z"
+    "timestamp": "2026-12-18T01:01:26.567101Z"
   },
   "Chuckleberry-Finn/SwapIt": {
     "issues": [
@@ -233,11 +233,11 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:30.816708Z"
+    "timestamp": "2026-12-18T01:01:27.082977Z"
   },
   "Chuckleberry-Finn/You-Drive-I-Sleep": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:31.077460Z"
+    "timestamp": "2026-12-18T01:01:27.440633Z"
   },
   "Chuckleberry-Finn/Night-Vision-Chucked": {
     "issues": [
@@ -267,7 +267,7 @@
         ]
       }
     ],
-    "timestamp": "2026-12-17T20:37:31.528021Z"
+    "timestamp": "2026-12-18T01:01:27.914016Z"
   },
   "Chuckleberry-Finn/zomboid-cnd-speech": {
     "issues": [
@@ -362,7 +362,7 @@
         ]
       }
     ],
-    "timestamp": "2026-12-17T20:37:31.995271Z"
+    "timestamp": "2026-12-18T01:01:28.428825Z"
   },
   "Chuckleberry-Finn/MGRS-FMCCYAYFGLE": {
     "issues": [
@@ -377,7 +377,7 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:32.345781Z"
+    "timestamp": "2026-12-18T01:01:28.947433Z"
   },
   "Chuckleberry-Finn/game-night": {
     "issues": [
@@ -532,15 +532,15 @@
         ]
       }
     ],
-    "timestamp": "2026-12-17T20:37:32.820592Z"
+    "timestamp": "2026-12-18T01:01:29.487021Z"
   },
   "Chuckleberry-Finn/Named-Literature": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:33.128449Z"
+    "timestamp": "2026-12-18T01:01:29.775807Z"
   },
   "Chuckleberry-Finn/Zombies-Hear-Your-Microphone": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:33.409964Z"
+    "timestamp": "2026-12-18T01:01:30.142968Z"
   },
   "Chuckleberry-Finn/interactive-tailoring": {
     "issues": [
@@ -555,7 +555,7 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:33.920613Z"
+    "timestamp": "2026-12-18T01:01:30.613771Z"
   },
   "Chuckleberry-Finn/pz-shops": {
     "issues": [
@@ -675,19 +675,23 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:34.387625Z"
+    "timestamp": "2026-12-18T01:01:31.077424Z"
   },
   "Chuckleberry-Finn/RebalancedCalorieBurning": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:34.668940Z"
+    "timestamp": "2026-12-18T01:01:31.447750Z"
   },
   "Chuckleberry-Finn/aprilFoolsPZ2024": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:34.966879Z"
+    "timestamp": "2026-12-18T01:01:31.836594Z"
   },
   "Chuckleberry-Finn/zone-api-chucked": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:35.284180Z"
+    "timestamp": "2026-12-18T01:01:32.196596Z"
+  },
+  "Chuckleberry-Finn/Display-Roles-In-Chat": {
+    "issues": [],
+    "timestamp": "2026-12-18T01:01:32.550097Z"
   },
   "Chuckleberry-Finn/ZombieZones": {
     "issues": [
@@ -702,47 +706,43 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:35.666765Z"
+    "timestamp": "2026-12-18T01:01:33.005308Z"
   },
   "Chuckleberry-Finn/Tuck-and-Roll": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:35.895482Z"
-  },
-  "Chuckleberry-Finn/zomboidPaper": {
-    "issues": [],
-    "timestamp": "2026-12-17T20:37:36.182207Z"
+    "timestamp": "2026-12-18T01:01:33.372097Z"
   },
   "Chuckleberry-Finn/zombies-trip-over-zombies": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:36.384309Z"
+    "timestamp": "2026-12-18T01:01:33.713316Z"
   },
   "Chuckleberry-Finn/Game-night---Battleship": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:36.702946Z"
+    "timestamp": "2026-12-18T01:01:34.053910Z"
   },
   "Chuckleberry-Finn/GameNight-OneBulletGame": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:37.005395Z"
+    "timestamp": "2026-12-18T01:01:34.411689Z"
   },
   "Chuckleberry-Finn/gameNightDominos": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:37.291261Z"
+    "timestamp": "2026-12-18T01:01:34.763159Z"
   },
   "Chuckleberry-Finn/gameNightDND": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:37.595639Z"
+    "timestamp": "2026-12-18T01:01:35.097945Z"
   },
   "Chuckleberry-Finn/gameNight-Whodunit": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:37.890993Z"
+    "timestamp": "2026-12-18T01:01:35.462881Z"
   },
   "Chuckleberry-Finn/gameNightCyberPunk": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:38.186368Z"
+    "timestamp": "2026-12-18T01:01:35.818414Z"
   },
   "Chuckleberry-Finn/game-night-spiffoTC": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:38.412940Z"
+    "timestamp": "2026-12-18T01:01:36.208232Z"
   },
   "Chuckleberry-Finn/Bard-To-The-Bone": {
     "issues": [
@@ -757,23 +757,23 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:38.866218Z"
+    "timestamp": "2026-12-18T01:01:36.642156Z"
   },
   "Chuckleberry-Finn/big-bad-beavers-berserk": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:39.204984Z"
+    "timestamp": "2026-12-18T01:01:37.002336Z"
   },
   "Chuckleberry-Finn/ZombiesDropGames": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:39.486575Z"
+    "timestamp": "2026-12-18T01:01:37.313785Z"
   },
   "Chuckleberry-Finn/game-night-Yu-Spiff-oh": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:39.801313Z"
+    "timestamp": "2026-12-18T01:01:37.658714Z"
   },
   "Chuckleberry-Finn/Carjacking": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:40.090479Z"
+    "timestamp": "2026-12-18T01:01:38.006052Z"
   },
   "Chuckleberry-Finn/PZLastStandTogether": {
     "issues": [
@@ -788,27 +788,27 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:40.469310Z"
+    "timestamp": "2026-12-18T01:01:38.465666Z"
   },
   "Chuckleberry-Finn/NoDamageFromTrees": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:40.777718Z"
+    "timestamp": "2026-12-18T01:01:38.829378Z"
   },
   "Chuckleberry-Finn/gameNight-covertNames": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:41.067247Z"
+    "timestamp": "2026-12-18T01:01:39.192328Z"
   },
   "Chuckleberry-Finn/AutoEat": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:41.305362Z"
+    "timestamp": "2026-12-18T01:01:39.471479Z"
   },
   "Chuckleberry-Finn/gameNight-americana": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:41.599323Z"
+    "timestamp": "2026-12-18T01:01:39.783884Z"
   },
   "Chuckleberry-Finn/pz-factionBanking": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:41.862965Z"
+    "timestamp": "2026-12-18T01:01:40.113667Z"
   },
   "Chuckleberry-Finn/Vanilla-Weapons-Expanded": {
     "issues": [
@@ -823,7 +823,7 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:42.257186Z"
+    "timestamp": "2026-12-18T01:01:40.484108Z"
   },
   "Chuckleberry-Finn/proximity-invites": {
     "issues": [
@@ -838,22 +838,22 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-17T20:37:42.658100Z"
+    "timestamp": "2026-12-18T01:01:41.043803Z"
   },
   "Chuckleberry-Finn/roll-command-plus": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:42.930540Z"
+    "timestamp": "2026-12-18T01:01:41.395572Z"
   },
   "Chuckleberry-Finn/Aint-Trippin-Just-Sprintin": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:43.156361Z"
+    "timestamp": "2026-12-18T01:01:41.730837Z"
   },
   "Chuckleberry-Finn/Dynamic-Weapon-Endurance-Modifier": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:43.439046Z"
+    "timestamp": "2026-12-18T01:01:42.013448Z"
   },
   "Chuckleberry-Finn/containerLockout": {
     "issues": [],
-    "timestamp": "2026-12-17T20:37:43.710206Z"
+    "timestamp": "2026-12-18T01:01:42.331775Z"
   }
 }
