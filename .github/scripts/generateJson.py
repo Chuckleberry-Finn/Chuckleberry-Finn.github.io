@@ -337,6 +337,9 @@ def get_workshop_id_from_repo(repo):
             return (match.group(1), True, homepage)
     
     owner = repo.get('owner', {}).get('login', GITHUB_USERNAME)
+    if owner != GITHUB_USERNAME:
+        return (None, False, None)
+
     headers = {"Authorization": f"token {GITHUB_TOKEN}"} if GITHUB_TOKEN else {}
 
     for branch in ("main", "master"):
