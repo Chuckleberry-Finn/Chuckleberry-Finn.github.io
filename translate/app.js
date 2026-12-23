@@ -18,14 +18,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const resumedState = resumedSteamState;
   if (resumedState && resumedState.type === "repo") {
-    await handleLoadRepo(resumedState.owner, resumedState.repo, resumedState.branch);
-    if (typeof resumedState.selectedModIndex === "number" && currentSource.mods && resumedState.selectedModIndex < currentSource.mods.length) {
-      currentSource.selectedModIndex = resumedState.selectedModIndex;
-      onSourceLoaded();
-    }
-    if (resumedState.sourceLang) document.getElementById("sourceLangSelect").value = resumedState.sourceLang;
-    if (resumedState.targetLang) document.getElementById("targetLangSelect").value = resumedState.targetLang;
-    if (resumedState.sourceLang && resumedState.targetLang) await handleLoadFields();
+    await restoreAppStateAfterOAuth(resumedState);
+    if (resumedState.error) setSourceStatus(resumedState.error, "error");
     return;
   }
   if (wasGithubOAuthCallback) return; // restoreAppStateAfterOAuth (called from githubAuth.js) already handled loading, if any
@@ -219,10 +213,11 @@ function buildRedirectState() {
     selectedModIndex: currentSource.selectedModIndex,
     sourceLang: document.getElementById("sourceLangSelect").value,
     targetLang: document.getElementById("targetLangSelect").value,
+    fieldsLoaded: !document.getElementById("fieldsSection").classList.contains("hidden"),
   };
 }
 
-/** Called by githubAuth.js after a successful GitHub OAuth sign-in. */
+/** Called after returning from a Steam or GitHub sign-in. */
 async function restoreAppStateAfterOAuth(state) {
   if (!state || state.type !== "repo") return;
   document.getElementById("modsSelect").value = MODS.find(m => {
@@ -230,16 +225,23 @@ async function restoreAppStateAfterOAuth(state) {
     return p && p.owner.toLowerCase() === state.owner.toLowerCase() && p.repo.toLowerCase() === state.repo.toLowerCase();
   })?.repo_url || "";
   await handleLoadRepo(state.owner, state.repo, state.branch);
+  if (!currentSource) return;
   if (typeof state.selectedModIndex === "number" && currentSource.mods && state.selectedModIndex < currentSource.mods.length) {
     currentSource.selectedModIndex = state.selectedModIndex;
     onSourceLoaded();
   }
-  if (state.sourceLang) document.getElementById("sourceLangSelect").value = state.sourceLang;
+  if (state.sourceLang) {
+    const sourceSelect = document.getElementById("sourceLangSelect");
+    sourceSelect.value = state.sourceLang;
+    sourceSelect.dispatchEvent(new Event("change"));
+  }
   if (state.targetLang) document.getElementById("targetLangSelect").value = state.targetLang;
+  if (state.fieldsLoaded) await handleLoadFields();
 }
 
 async function handleLoadFields() {
   if (!currentSource) return;
+  flushDraftSave();
   const sourceLang = document.getElementById("sourceLangSelect").value;
   const targetLang = document.getElementById("targetLangSelect").value;
 
@@ -306,5 +308,6 @@ async function handleCreatePR() {
     resultEl.innerHTML = `<span class="pr-error">${escapeHtml(err.message)}</span>`;
   } finally {
     btn.disabled = false;
+    updateAuthUI();
   }
 }

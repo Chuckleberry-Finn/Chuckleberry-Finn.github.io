@@ -115,6 +115,10 @@ async function submitTranslationPR(params) {
 
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
+    if (/session|authenticated/i.test(data.error || "")) {
+      signOutSteam();
+      throw new Error("Your Steam sign-in expired. Your translation is saved, please sign in again.");
+    }
     throw new Error(data.message || data.error || `Pull request failed (${resp.status})`);
   }
   return data;

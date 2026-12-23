@@ -185,6 +185,7 @@ select { cursor: pointer; }
 .btn-steam { background: rgba(126, 207, 208, 0.12); color: var(--color-steam); border-color: rgba(126, 207, 208, 0.4); }
 .or-divider { color: var(--text-50); font-size: 0.85rem; align-self: center; }
 .btn-steam:hover { background: rgba(126, 207, 208, 0.2); }
+.btn-steam:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .editor-meta { margin-bottom: 1.25rem; }
 .editor-meta .meta-name { font-weight: 700; color: var(--color-accent); }

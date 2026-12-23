@@ -37,6 +37,10 @@ function restoreAppStateAfterRedirect() {
   } catch (e) { return null; }
 }
 
+function isSteamSupported() {
+  return !currentSource || currentSource.type !== "repo" || currentSource.owner.toLowerCase() === CONFIG.defaultOwner.toLowerCase();
+}
+
 function startSteamSignIn(appState) {
   if (appState) saveAppStateForRedirect(appState);
   const cleanUrl = window.location.origin + window.location.pathname;
@@ -62,6 +66,8 @@ function checkSteamCallback() {
     window.history.replaceState({}, "", window.location.pathname);
     updateAuthUI();
     setSourceStatus("Steam authentication failed. You can still download translations without signing in.", "error");
+    const state = restoreAppStateAfterRedirect();
+    return state && { ...state, error: "Steam authentication failed. Your translation is still saved." };
   }
   return null;
 }
@@ -79,6 +85,8 @@ function updateAuthUI() {
   const hasRepoSource = currentSource && currentSource.type === "repo";
   const steamIn = isSteamSignedIn();
   const githubIn = typeof isGithubSignedIn === "function" && isGithubSignedIn();
+  const steamSupported = isSteamSupported();
+  const unsupportedNote = "This mod is hosted on another GitHub account, so Steam submissions are not available. Please sign in with GitHub instead.";
 
   if (steamState.token) {
     steamBadge.classList.remove("hidden");
@@ -96,10 +104,18 @@ function updateAuthUI() {
     }
   }
 
-  if (steamBtn) steamBtn.classList.toggle("hidden", steamIn || githubIn);
-  if (githubBtn) githubBtn.classList.toggle("hidden", steamIn || githubIn);
+  if (steamBtn) {
+    steamBtn.classList.toggle("hidden", steamIn || githubIn);
+    steamBtn.disabled = !steamSupported;
+    steamBtn.title = steamSupported ? "" : unsupportedNote;
+  }
+  if (githubBtn) githubBtn.classList.toggle("hidden", githubIn || (steamIn && steamSupported));
   if (orDivider) orDivider.classList.toggle("hidden", steamIn || githubIn);
-  if (createPrBtn) createPrBtn.classList.toggle("hidden", !hasRepoSource || !(steamIn || githubIn));
+  if (createPrBtn) {
+    createPrBtn.classList.toggle("hidden", !hasRepoSource || !(steamIn || githubIn));
+    createPrBtn.disabled = !githubIn && !steamSupported;
+    createPrBtn.title = createPrBtn.disabled ? unsupportedNote : "";
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

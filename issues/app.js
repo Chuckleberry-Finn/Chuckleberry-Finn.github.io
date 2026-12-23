@@ -253,6 +253,7 @@ function showForm(mod) {
   
   document.getElementById('topbar-sub').textContent = mod.name;
 
+  updateSteamUI();
   loadDraft(mod);
   renderTabs();
   renderFields();
@@ -479,7 +480,13 @@ function submitViaGitHub() {
   }
 }
 
+function isSteamSupported() {
+  return !currentMod || parseRepoUrl(currentMod.repo_url).owner.toLowerCase() === CONFIG.defaultOwner.toLowerCase();
+}
+
 function handleSteamSubmit() {
+  if (!isSteamSupported()) return;
+
   if (!steamState.token) {
     if (!saveDraft() && !confirm('Your browser is blocking saved data, so signing in will clear this report. Copy your text first. Continue to Steam?')) {
       return;
@@ -742,8 +749,13 @@ function updateSteamUI() {
   const nameEl = document.getElementById('steam-user-name');
   const btnLabel = document.getElementById('steam-btn-label');
   const hint = document.getElementById('steam-submit-hint');
+  const steamBtn = document.getElementById('btn-steam-submit');
+  const supported = isSteamSupported();
   
   if (!badge) return;
+
+  steamBtn.dataset.supported = supported;
+  steamBtn.parentElement.title = supported ? '' : 'This mod is hosted on another GitHub account, so Steam submissions are not available. Please use GitHub instead.';
   
   if (steamState.token) {
     badge.classList.remove('hidden');
@@ -754,6 +766,11 @@ function updateSteamUI() {
     badge.classList.add('hidden');
     btnLabel.textContent = 'Sign in with Steam to submit';
     hint.textContent = 'No GitHub account? Submit via your Steam identity instead';
+  }
+
+  if (!supported) {
+    btnLabel.textContent = 'Steam unavailable for this mod';
+    hint.textContent = 'Please submit on GitHub instead';
   }
 }
 

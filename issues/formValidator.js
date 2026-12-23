@@ -208,8 +208,9 @@ const FormValidator = {
     }
     
     if (steamBtn) {
-      steamBtn.disabled = !isQualityMet;
-      if (isQualityMet) {
+      const isSteamReady = isQualityMet && steamBtn.dataset.supported !== 'false';
+      steamBtn.disabled = !isSteamReady;
+      if (isSteamReady) {
         steamBtn.classList.add('enabled');
       } else {
         steamBtn.classList.remove('enabled');
