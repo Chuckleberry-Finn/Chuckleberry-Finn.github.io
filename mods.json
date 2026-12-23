@@ -89,20 +89,6 @@
     }
   },
   {
-    "name": "[42.21MP] Gunworks Framework",
-    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3722064198",
-    "repo_url": "https://github.com/Gunworks-Gang/Gunworks-Gang",
-    "banner": "https://images.steamusercontent.com/ugc/14956160736855973228/5A7616D5F48BF478C105FA48CB984483490D5511/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [],
-    "highlight": false,
-    "subs": 816755,
-    "github": {
-      "openIssues": 2,
-      "stars": 3,
-      "forks": 2
-    }
-  },
-  {
     "name": "You drive, I sleep",
     "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2830570280",
     "repo_url": "https://github.com/Chuckleberry-Finn/You-Drive-I-Sleep",
@@ -331,20 +317,6 @@
     }
   },
   {
-    "name": "[B41] Map Item Animations",
-    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3217087283",
-    "repo_url": "https://github.com/ssjshields/pz-map-item-animations",
-    "banner": "https://images.steamusercontent.com/ugc/5867701704629730443/49BAA4F97034AAC91514D4B25CDE2B75C1B89969/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [],
-    "highlight": false,
-    "subs": 26893,
-    "github": {
-      "openIssues": 0,
-      "stars": 0,
-      "forks": 0
-    }
-  },
-  {
     "name": "Zombies Trip Over Zombies",
     "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3013923320",
     "repo_url": "https://github.com/Chuckleberry-Finn/zombies-trip-over-zombies",
@@ -391,23 +363,11 @@
     "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3305459666",
     "repo_url": "https://github.com/Chuckleberry-Finn/GameNight-OneBulletGame",
     "banner": "https://images.steamusercontent.com/ugc/2512531148919733617/3A724C142E9C1A20FB337ADACE1CB0244AFFDEDD/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [],
+    "videos": [
+      "https://www.youtube.com/watch?v=JfpBsauROfQ"
+    ],
     "highlight": false,
     "subs": 18004,
-    "github": {
-      "openIssues": 0,
-      "stars": 0,
-      "forks": 0
-    }
-  },
-  {
-    "name": "Game Night: Occult",
-    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3164114351",
-    "repo_url": "https://github.com/oppolla/divination-pack",
-    "banner": "https://images.steamusercontent.com/ugc/2491134695819136945/147C423DE7CDB59B3C00766A98FF4972D14A2093/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [],
-    "highlight": false,
-    "subs": 16202,
     "github": {
       "openIssues": 0,
       "stars": 0,
@@ -445,20 +405,6 @@
     }
   },
   {
-    "name": "Community Modding Projects",
-    "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2909488957",
-    "repo_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding",
-    "banner": "https://images.steamusercontent.com/ugc/2309846339032221099/73C3A723BD7E28D63A4A8B4F91EE9AB5A927FAFE/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [],
-    "highlight": false,
-    "subs": 7178,
-    "github": {
-      "openIssues": 25,
-      "stars": 46,
-      "forks": 16
-    }
-  },
-  {
     "name": "Game Night: _",
     "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3161992240",
     "repo_url": "https://github.com/Chuckleberry-Finn/gameNightCyberPunk",
@@ -491,7 +437,11 @@
     "steam_url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3484029638",
     "repo_url": "https://github.com/Chuckleberry-Finn/Bard-To-The-Bone",
     "banner": "https://images.steamusercontent.com/ugc/11064800924760489025/5C7CAAD0A5C63DD9FAC4277C0ED3EA745F9FBB0A/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true",
-    "videos": [],
+    "videos": [
+      "https://www.youtube.com/watch?v=SFABv7L3oRQ",
+      "https://www.youtube.com/watch?v=hv0u9myHIVU",
+      "https://www.youtube.com/watch?v=GJSvnWYXLzs"
+    ],
     "highlight": true,
     "subs": 6475,
     "github": {
