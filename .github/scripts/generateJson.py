@@ -30,6 +30,7 @@ IS_GITHUB_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 
 # Concurrency settings
 STEAM_MAX_WORKERS = 1  # For Steam requests (rate limited)
+LOOKUP_MAX_WORKERS = 8  # For workshop.txt and banner checks
 
 # Rate limiting - PROACTIVE from the start
 STEAM_REQUESTS_PER_MINUTE = 6   # Reduced from 9 to be gentler on Steam
@@ -38,6 +39,7 @@ RATE_WINDOW = 65  # seconds
 # Steam Web API
 STEAM_API_URL = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
 STEAM_API_BATCH_SIZE = 50
+STEAM_VIDEO_CHECKS_PER_RUN = 5
 STEAM_API_RETRY_DELAYS = [10, 30, 60]  # seconds
 STEAM_BANNER_PARAMS = "?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"
 
@@ -157,10 +159,10 @@ def load_existing_stats():
     
     return stats_cache
 
-def load_existing_banners():
+def load_existing_banners(fresh_repo_urls):
     """Load existing banner URLs from mods.json, validating each one.
     Returns a dict of repo_url -> banner_url for banners that are still live.
-    Mods with empty or broken banners are excluded so they get re-fetched."""
+    Mods with empty, broken or freshly fetched banners are excluded."""
     banner_cache = {}
 
     if not os.path.exists(OUTPUT_FILE):
@@ -175,12 +177,16 @@ def load_existing_banners():
 
     needs_validation = [(mod['repo_url'], mod['banner'])
                         for mod in existing_mods
-                        if mod.get('repo_url') and mod.get('banner')]
+                        if mod.get('repo_url') and mod.get('banner')
+                        and mod['repo_url'] not in fresh_repo_urls]
 
     gh_notice(f"Validating {len(needs_validation)} existing banner URLs...")
 
-    for repo_url, banner_url in needs_validation:
-        if validate_banner_url(banner_url):
+    with ThreadPoolExecutor(max_workers=LOOKUP_MAX_WORKERS) as executor:
+        results = list(executor.map(validate_banner_url, [banner_url for _, banner_url in needs_validation]))
+
+    for (repo_url, banner_url), is_valid in zip(needs_validation, results):
+        if is_valid:
             banner_cache[repo_url] = banner_url
         else:
             gh_warning(f"Stale/broken banner for {repo_url.split('/')[-1]}, will re-fetch")
@@ -400,13 +406,13 @@ def extract_youtube_videos(soup):
     return video_links
 
 def update_videos(mods):
-    """Refresh video links for highlighted mods from their workshop pages.
+    """Refresh video links for a random few highlighted mods from their workshop pages.
     Stops at the first 429, leaving the remaining mods with their existing videos."""
     highlights = [mod for mod in mods if mod["highlight"]]
-    random.shuffle(highlights)
+    selected = random.sample(highlights, min(STEAM_VIDEO_CHECKS_PER_RUN, len(highlights)))
     updated = 0
 
-    for mod in highlights:
+    for mod in selected:
         steam_limiter.acquire()
         try:
             headers = {
@@ -429,7 +435,7 @@ def update_videos(mods):
         mod["videos"] = extract_youtube_videos(soup)
         updated += 1
 
-    print(f"Refreshed videos for {updated}/{len(highlights)} highlighted mods")
+    print(f"Refreshed videos for {updated}/{len(selected)} checked mods")
 
 # ============================================================
 # PROCESS SINGLE MOD
@@ -510,11 +516,6 @@ def generate_json(repos):
     print(f"Found {len(existing_github_stats)} existing GitHub stats in cache")
     gh_endgroup()
 
-    # Validate existing banner URLs
-    gh_group("Validating Existing Banner URLs")
-    existing_banners = load_existing_banners()
-    gh_endgroup()
-    
     # Load queue
     gh_group("Loading GitHub Stats Queue")
     pending_queue, queue_timestamp = load_queue()
@@ -532,10 +533,18 @@ def generate_json(repos):
     gh_endgroup()
 
     gh_group("Fetching Steam Workshop Data")
-    workshop_refs = {repo["html_url"]: resolve_workshop_ref(repo, existing_mods) for repo in repos}
+    with ThreadPoolExecutor(max_workers=LOOKUP_MAX_WORKERS) as executor:
+        refs = executor.map(lambda repo: resolve_workshop_ref(repo, existing_mods), repos)
+        workshop_refs = {repo["html_url"]: ref for repo, ref in zip(repos, refs)}
     workshop_ids = list(dict.fromkeys(ref[0] for ref in workshop_refs.values() if ref[0]))
     workshop_details = get_workshop_details(workshop_ids)
     gh_notice(f"Steam returned data for {len(workshop_details)}/{len(workshop_ids)} workshop items")
+    gh_endgroup()
+
+    # Validate existing banner URLs
+    gh_group("Validating Existing Banner URLs")
+    fresh_repo_urls = {url for url, ref in workshop_refs.items() if workshop_details.get(ref[0], {}).get("banner")}
+    existing_banners = load_existing_banners(fresh_repo_urls)
     gh_endgroup()
 
     # FIRST PASS: Process highlights concurrently (but rate limited)
