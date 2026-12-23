@@ -38,7 +38,6 @@ RATE_WINDOW = 65  # seconds
 # Prevents an infinite loop if Steam throttles indefinitely.
 STEAM_MAX_RETRY_SECONDS = 600  # 10 minutes per mod
 
-# How many times to re-request a page that loads (HTTP 200) but has no stats on it
 STEAM_MAX_EMPTY_RETRIES = 3
 
 # Deliberate pause between each mod to avoid looking like a burst to Steam
@@ -132,8 +131,7 @@ def validate_banner_url(url):
         return False
 
 def load_existing_mods():
-    """Load the previous run's mods.json as a dict of repo_url -> mod entry.
-    Used as a fallback so a failed lookup never erases known-good data."""
+    """Load the previous run's mods.json as a dict of repo_url -> mod"""
     if not os.path.exists(OUTPUT_FILE):
         return {}
     try:
@@ -243,8 +241,7 @@ def save_steam_retry_queue(steam_urls):
 # ============================================================
 
 def stats_from_listing(repo):
-    """GitHub stats already included in the repo listing (no extra API call).
-    Returns None if the listing is missing any of the fields."""
+    """Extract GitHub stats from a repo listing entry"""
     fields = {
         'openIssues': 'open_issues_count',
         'stars': 'stargazers_count',
@@ -324,8 +321,6 @@ def get_workshop_id_from_repo(repo):
     """
     Fetch workshop.txt from repo and extract workshop ID
     Returns (workshop_id, is_highlight, steam_url) tuple
-    Raises requests.RequestException if GitHub could not be reached, so callers
-    can tell "not a workshop mod" apart from "lookup failed"
     """
     # Check if repo has homepage with Steam URL (these are highlights)
     homepage = repo.get("homepage", "")
@@ -337,7 +332,6 @@ def get_workshop_id_from_repo(repo):
         if match:
             return (match.group(1), True, homepage)
     
-    # Otherwise, try to fetch workshop.txt from repo (main, then master)
     owner = repo.get('owner', {}).get('login', GITHUB_USERNAME)
     headers = {"Authorization": f"token {GITHUB_TOKEN}"} if GITHUB_TOKEN else {}
 
@@ -351,7 +345,6 @@ def get_workshop_id_from_repo(repo):
                     workshop_id = line.split('=', 1)[1].strip()
                     return (workshop_id, False, None)
         elif r.status_code != 404:
-            # 404 means "no workshop.txt"; anything else is a failed lookup
             r.raise_for_status()
 
     return (None, False, None)
@@ -373,7 +366,6 @@ def get_workshop_image(soup):
     return None
 
 def extract_youtube_videos(soup):
-    """Pull video links from the already-downloaded page (no second request)"""
     video_links = []
     for script in soup.find_all("script"):
         if not script.string:
@@ -390,8 +382,6 @@ def get_workshop_data(steam_url):
     On a 429 we keep retrying with exponential backoff (capped at 5 min per
     wait) until STEAM_MAX_RETRY_SECONDS have elapsed in total, then give up.
     Non-429 errors get up to 3 fast retries before giving up.
-    Pages that load without a title or subscriber count (Steam error pages)
-    are retried up to STEAM_MAX_EMPTY_RETRIES times.
     """
     deadline = time.time() + STEAM_MAX_RETRY_SECONDS
     attempt = 0
@@ -448,7 +438,6 @@ def get_workshop_data(steam_url):
 
             title = get_workshop_title(soup)
 
-            # Steam can answer 200 with an error page that has no stats on it
             if not title or not sub_count.isdigit():
                 wait = 15 * (empty_attempts + 1)
                 if empty_attempts < STEAM_MAX_EMPTY_RETRIES and time.time() + wait < deadline:
@@ -486,10 +475,7 @@ def get_workshop_data(steam_url):
 # ============================================================
 
 def process_mod(repo, existing_banners=None, existing_mods=None):
-    """Process a single mod - used for concurrent execution.
-
-    Anything Steam fails to return is filled in from the previous mods.json,
-    and the mod is flagged 'stale' so it gets queued for a priority retry."""
+    """Process a single mod - used for concurrent execution"""
     github_url = repo["html_url"]
     repo_name = repo["name"]
     previous = (existing_mods or {}).get(github_url, {})
@@ -499,7 +485,6 @@ def process_mod(repo, existing_banners=None, existing_mods=None):
         workshop_id, is_highlight, steam_url = get_workshop_id_from_repo(repo)
     except requests.RequestException as e:
         gh_warning(f"Could not check workshop.txt for {repo_name}: {e}")
-        # Only carry on if we already know this repo is a workshop mod
         match = re.search(r'id=(\d+)', previous.get("steam_url", ""))
         if not match:
             return None
@@ -511,7 +496,6 @@ def process_mod(repo, existing_banners=None, existing_mods=None):
     if not steam_url:
         steam_url = f"https://steamcommunity.com/sharedfiles/filedetails/?id={workshop_id}"
 
-    # Never reuse data that belongs to a different workshop item
     if previous and not re.search(rf'id={re.escape(workshop_id)}(?!\d)', previous.get("steam_url", "")):
         previous = {}
 
@@ -519,7 +503,6 @@ def process_mod(repo, existing_banners=None, existing_mods=None):
     subs = int(subs_str) if subs_str.isdigit() else None
     stale = not title or subs is None
 
-    # Highlights are always included; others need a title from now or a previous run
     name = title or previous.get("name") or (repo_name if is_highlight else None)
     if not name:
         return None
@@ -531,9 +514,7 @@ def process_mod(repo, existing_banners=None, existing_mods=None):
         "name": name,
         "steam_url": steam_url,
         "repo_url": github_url,
-        # Prefer the fresh banner; fall back to the validated cache
         "banner": banner or cached_banner or "",
-        # An empty list is a real answer only if the page actually loaded
         "videos": (video_links or []) if title else previous.get("videos", []),
         "highlight": bool(is_highlight),
         "workshop_id": workshop_id,
@@ -556,7 +537,6 @@ def generate_json(repos):
     mods = []
     seen_workshop_ids = set()
     
-    # Previous run's data, used when a lookup fails
     existing_mods = load_existing_mods()
 
     # Load existing GitHub stats
@@ -692,7 +672,6 @@ def generate_json(repos):
     gh_notice(f"Completed second pass: {added} standard mods added")
     gh_endgroup()
 
-    # Build steam retry queue: any mod without a banner or fresh Steam data gets queued for next run
     gh_group("Updating Steam Retry Queue")
     new_steam_retry = []
     for mod in mods:
@@ -719,8 +698,6 @@ def generate_json(repos):
     # Create repo_url to repo_obj mapping for queue processing
     repo_map = {mod['repo_url']: mod.get('repo_obj') for mod in mods if mod.get('repo_obj')}
     
-    # Refresh every mod's stats from the repo listing we already downloaded.
-    # The queue below only has to handle repos the listing had no stats for.
     refreshed = 0
     for repo_url, repo_obj in repo_map.items():
         stats = stats_from_listing(repo_obj)
