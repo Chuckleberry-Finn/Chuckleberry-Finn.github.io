@@ -47,12 +47,24 @@ export default {
   }
 };
 
+const SESSION_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+
 
 // STEAM OPENID
+
+function isAllowedReturnUrl(returnUrl, env) {
+  try {
+    const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim());
+    return allowed.includes(new URL(returnUrl).origin);
+  } catch (e) {
+    return false;
+  }
+}
 
 function handleSteamStart(url, env) {
   const returnUrl = url.searchParams.get('return_url');
   if (!returnUrl) return new Response('Missing return_url', { status: 400 });
+  if (!isAllowedReturnUrl(returnUrl, env)) return new Response('Invalid return_url', { status: 400 });
 
   const cb = new URL('/auth/steam/callback', url.origin);
   cb.searchParams.set('return_url', returnUrl);
@@ -71,7 +83,14 @@ function handleSteamStart(url, env) {
 
 async function handleSteamCallback(url, env) {
   const returnUrl = url.searchParams.get('return_url');
+  if (!isAllowedReturnUrl(returnUrl, env)) return new Response('Invalid return_url', { status: 400 });
+
   const redirect = new URL(returnUrl);
+  const returnTo = url.searchParams.get('openid.return_to') || '';
+  if (!returnTo.startsWith(`${url.origin}/auth/steam/callback?`)) {
+    redirect.searchParams.set('steam_auth', 'error');
+    return Response.redirect(redirect.toString(), 302);
+  }
 
   const verify = new URLSearchParams(url.search);
   verify.set('openid.mode', 'check_authentication');
@@ -89,7 +108,7 @@ async function handleSteamCallback(url, env) {
   }
 
   const claimed = url.searchParams.get('openid.claimed_id') || '';
-  const match = claimed.match(/(\d{17})$/);
+  const match = claimed.match(/^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/);
   if (!match) {
     redirect.searchParams.set('steam_auth', 'error');
     return Response.redirect(redirect.toString(), 302);
@@ -117,7 +136,7 @@ async function handleSteamCallback(url, env) {
     console.error('Profile fetch failed:', e); 
   }
 
-  const token = await hmacToken(steamId, env.SESSION_SECRET);
+  const token = await createSessionToken(steamId, env.SESSION_SECRET);
 
   redirect.searchParams.set('steam_auth', 'success');
   redirect.searchParams.set('steam_id', steamId);
@@ -232,16 +251,11 @@ async function handleCreateIssue(request, env, cors) {
     return json({ error: 'Server configuration error', details: 'SESSION_SECRET not set' }, 500, cors);
   }
   
-  const expected = await hmacToken(steam_id, env.SESSION_SECRET);
-  console.log('Session validation:', {
-    receivedTokenLength: session_token.length,
-    expectedTokenLength: expected.length,
-    tokensMatch: session_token === expected,
-    steamId: steam_id
-  });
+  const validSession = await verifySessionToken(session_token, steam_id, env.SESSION_SECRET);
+  console.log('Session validation:', { validSession, steamId: steam_id });
   
-  if (session_token !== expected) {
-    console.error('Session token mismatch');
+  if (!validSession) {
+    console.error('Session token invalid or expired');
     return json({ 
       error: 'Invalid session', 
       details: 'Session token validation failed. Please sign in again.' 
@@ -425,9 +439,8 @@ async function handleTranslationPR(request, env, cors) {
   if (!session_token || !steam_id) return json({ error: 'Not authenticated' }, 401, cors);
   if (!env.SESSION_SECRET) return json({ error: 'Server configuration error' }, 500, cors);
 
-  const expected = await hmacToken(steam_id, env.SESSION_SECRET);
-  if (session_token !== expected) {
-    return json({ error: 'Invalid session', details: 'Please sign in again.' }, 403, cors);
+  if (!await verifySessionToken(session_token, steam_id, env.SESSION_SECRET)) {
+    return json({ error: 'Steam session expired. Download your translation, then sign out and sign in again.' }, 403, cors);
   }
 
   const allowed = (env.ALLOWED_REPOS || '*').split(',').map(s => s.trim());
@@ -552,6 +565,17 @@ async function ghJson(url, headers, method = 'GET', body = null) {
 
 
 // UTILS
+
+async function createSessionToken(steamId, secret) {
+  const expires = Date.now() + SESSION_MAX_AGE;
+  return `${expires}.${await hmacToken(`${steamId}.${expires}`, secret)}`;
+}
+
+async function verifySessionToken(token, steamId, secret) {
+  const [expires, signature] = String(token).split('.');
+  if (!signature || !(Number(expires) > Date.now())) return false;
+  return signature === await hmacToken(`${steamId}.${expires}`, secret);
+}
 
 async function hmacToken(data, secret) {
   const enc = new TextEncoder();

@@ -13,7 +13,7 @@ let githubStatsCache = {};
 document.addEventListener('DOMContentLoaded', async () => {
   initUI();
   restoreSteam();
-  checkSteamCallback();
+  const signInResult = checkSteamCallback();
   await loadMods();
   updateSteamUI();
   
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   
   if (repoParam && mods.length > 0) {
     // Explicit repo parameter takes priority
-    const mod = mods.find(m => m.repo_url.includes(`/${repoParam}`));
+    const mod = mods.find(m => parseRepoUrl(m.repo_url).repo.toLowerCase() === repoParam.toLowerCase());
     if (mod) {
       showForm(mod);
     }
@@ -41,6 +41,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       showForm(detectedMod);
     }
   }
+
+  const draftNote = hasAnyData(tabFormData) ? ' Your report was saved, please check it and submit.' : '';
+  if (signInResult === 'success') {
+    showToast(`Signed in as ${steamState.username}.${draftNote}`);
+  } else if (signInResult === 'error') {
+    showToast(`Steam sign-in failed.${draftNote ? ' Your report is still saved.' : ''}`, true);
+  } else if (draftNote) {
+    showToast('Restored your unfinished report.');
+  }
 });
 
 function initUI() {
@@ -53,6 +62,11 @@ function initUI() {
   if (signOutLink) {
     signOutLink.addEventListener('click', signOutSteam);
   }
+
+  const form = document.getElementById('issue-form');
+  form.addEventListener('input', saveDraft);
+  form.addEventListener('change', saveDraft);
+  form.addEventListener('submit', e => e.preventDefault());
 }
 
 async function loadMods() {
@@ -239,6 +253,7 @@ function showForm(mod) {
   
   document.getElementById('topbar-sub').textContent = mod.name;
 
+  loadDraft(mod);
   renderTabs();
   renderFields();
   setupSubmitButtons();
@@ -265,7 +280,7 @@ function renderTabs() {
     tab.className = 'tab';
     tab.dataset.type = typeKey;
     
-    const hasSavedData = tabFormData[typeKey] && Object.keys(tabFormData[typeKey]).length > 0;
+    const hasSavedData = hasTabData(tabFormData[typeKey]);
     
     tab.innerHTML = typeConfig.label;
     
@@ -294,62 +309,92 @@ let tabFormData = {
 function switchTab(typeKey) {
   if (currentTab === typeKey) return;
   
-  if (currentTab && hasFormData()) {
-    saveCurrentTabData();
-  }
-  
+  saveCurrentTabData();
   currentTab = typeKey;
+  if (currentMod) writeDraft(currentMod.repo_url, currentTab, tabFormData);
   
   renderTabs();
   
   renderFields();
 }
 
-function hasFormData() {
-  const form = document.getElementById('issue-form');
-  if (!form) return false;
-  
-  const inputs = form.querySelectorAll('input, textarea, select');
-  for (let input of inputs) {
-    if (input.value.trim()) {
-      return true;
-    }
-  }
-  return false;
+function hasTabData(data) {
+  return Object.values(data || {}).some(value => value.trim());
+}
+
+function hasAnyData(tabs) {
+  return Object.values(tabs).some(hasTabData);
 }
 
 function saveCurrentTabData() {
-  const form = document.getElementById('issue-form');
-  if (!form) return;
-  
   const data = {};
-  const inputs = form.querySelectorAll('input, textarea, select');
-  inputs.forEach(input => {
-    if (input.name) {
+  document.querySelectorAll('#issue-form input, #issue-form textarea, #issue-form select').forEach(input => {
+    if (input.name && input.type !== 'file') {
       data[input.name] = input.value;
     }
   });
-  
   tabFormData[currentTab] = data;
 }
 
 function restoreTabData() {
   const savedData = tabFormData[currentTab];
-  if (!savedData || Object.keys(savedData).length === 0) return;
-  
+  if (!hasTabData(savedData)) return;
+
   const form = document.getElementById('issue-form');
-  if (!form) return;
-  
-  setTimeout(() => {
-    Object.keys(savedData).forEach(fieldName => {
-      const input = form.querySelector(`[name="${fieldName}"]`);
-      if (input) {
-        input.value = savedData[fieldName];
-        // dispatch so validation picks up the restored value
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-    });
-  }, 50);
+  form.querySelectorAll('input, textarea, select').forEach(input => {
+    if (input.type !== 'file' && savedData[input.name]) {
+      input.value = savedData[input.name];
+    }
+  });
+  FormValidator.updateQualityScore(form);
+}
+
+const DRAFT_PREFIX = 'cfi_draft:';
+const DRAFT_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+
+function readDraft(repoUrl) {
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_PREFIX + repoUrl));
+    if (draft && draft.tabs && Date.now() - draft.timestamp < DRAFT_MAX_AGE) {
+      return draft;
+    }
+    localStorage.removeItem(DRAFT_PREFIX + repoUrl);
+  } catch (e) {
+    console.warn('Draft read failed:', e);
+  }
+  return null;
+}
+
+function writeDraft(repoUrl, tab, tabs) {
+  try {
+    if (hasAnyData(tabs)) {
+      localStorage.setItem(DRAFT_PREFIX + repoUrl, JSON.stringify({ tab, tabs, timestamp: Date.now() }));
+    } else {
+      localStorage.removeItem(DRAFT_PREFIX + repoUrl);
+    }
+    return true;
+  } catch (e) {
+    console.warn('Draft write failed:', e);
+    return false;
+  }
+}
+
+function saveDraft() {
+  if (!currentMod) return true;
+  saveCurrentTabData();
+  return writeDraft(currentMod.repo_url, currentTab, tabFormData);
+}
+
+function loadDraft(mod) {
+  const draft = readDraft(mod.repo_url);
+  tabFormData = { bug: {}, feature: {}, ...(draft && draft.tabs) };
+  if (draft && CONFIG.issueTypes[draft.tab]) currentTab = draft.tab;
+}
+
+function clearDraftTab(repoUrl, tab) {
+  const draft = readDraft(repoUrl);
+  if (draft) writeDraft(repoUrl, draft.tab, { ...draft.tabs, [tab]: {} });
+  if (currentMod && currentMod.repo_url === repoUrl) tabFormData[tab] = {};
 }
 
 function renderFields() {
@@ -372,8 +417,6 @@ function renderFields() {
     FormValidator.hideQualityIndicator();
   }
   
-  restoreTabData();
-
   const githubBtn = document.getElementById('btn-github-submit');
   const steamBtn = document.getElementById('btn-steam-submit');
   if (githubBtn) {
@@ -384,6 +427,8 @@ function renderFields() {
     steamBtn.disabled = true;
     steamBtn.classList.remove('enabled');
   }
+
+  restoreTabData();
 }
 
 function setupSubmitButtons() {
@@ -436,7 +481,9 @@ function submitViaGitHub() {
 
 function handleSteamSubmit() {
   if (!steamState.token) {
-    saveFormState();
+    if (!saveDraft() && !confirm('Your browser is blocking saved data, so signing in will clear this report. Copy your text first. Continue to Steam?')) {
+      return;
+    }
     const returnUrl = encodeURIComponent(window.location.href);
     window.location.href = `${CONFIG.worker.url}/auth/steam?return_url=${returnUrl}`;
     return;
@@ -454,6 +501,9 @@ async function submitViaSteam() {
     return;
   }
   
+  const submittedRepo = currentMod.repo_url;
+  const submittedTab = currentTab;
+
   const btn = document.getElementById('btn-steam-submit');
   const btnLabel = document.getElementById('steam-btn-label');
   const originalText = btnLabel.textContent;
@@ -543,15 +593,11 @@ async function submitViaSteam() {
         steamState = { username: null, steamId: null, token: null };
         localStorage.removeItem('cfi_steam');
         updateSteamUI();
-        saveFormState();
         
         const errorMsg = err.error || err.message || 'Session expired';
         showToast(`Authentication failed: ${errorMsg}. Please sign in again.`, true);
         
-        setTimeout(() => {
-          const returnUrl = encodeURIComponent(window.location.href);
-          window.location.href = `${CONFIG.worker.url}/auth/steam?return_url=${returnUrl}`;
-        }, 2500);
+        setTimeout(handleSteamSubmit, 2500);
         return;
       }
       
@@ -562,6 +608,7 @@ async function submitViaSteam() {
     console.log('✅ Success:', result);
     showToast(`Issue #${result.issue_number} created successfully!`);
 
+    clearDraftTab(submittedRepo, submittedTab);
     form.reset();
     FormValidator.clearValidation(form);
 
@@ -658,15 +705,14 @@ function checkSteamCallback() {
     // preserve ?repo= while dropping the steam_* callback params
     const repo = params.get('repo');
     window.history.replaceState({}, '', window.location.pathname + (repo ? `?repo=${repo}` : ''));
-    showToast(`Signed in as Steam user: ${steamState.username}`);
     updateSteamUI();
-    restoreFormState();
+    return 'success';
   } else if (params.get('steam_auth') === 'error') {
     const repo = params.get('repo');
     window.history.replaceState({}, '', window.location.pathname + (repo ? `?repo=${repo}` : ''));
-    showToast('Steam authentication failed.', true);
-    localStorage.removeItem('cfi_form_state'); // Clear saved form on error
+    return 'error';
   }
+  return null;
 }
 
 function restoreSteam() {
@@ -677,66 +723,10 @@ function restoreSteam() {
 }
 
 function saveSteam() {
-  localStorage.setItem('cfi_steam', JSON.stringify(steamState));
-}
-
-function saveFormState() {
-  const form = document.getElementById('issue-form');
-  if (!form || !currentMod) return;
-  
-  const formData = FormHandler.getFormData(form);
-  const formState = {
-    modRepo: currentMod.repo_url,
-    tab: currentTab,
-    data: formData,
-    timestamp: Date.now()
-  };
-  localStorage.setItem('cfi_form_state', JSON.stringify(formState));
-}
-
-function restoreFormState() {
   try {
-    const saved = localStorage.getItem('cfi_form_state');
-    if (!saved) return;
-    
-    const formState = JSON.parse(saved);
-    if (Date.now() - formState.timestamp > 600000) {
-      localStorage.removeItem('cfi_form_state');
-      return;
-    }
-    
-    const mod = mods.find(m => m.repo_url === formState.modRepo);
-    if (!mod) {
-      localStorage.removeItem('cfi_form_state');
-      return;
-    }
-    
-    showForm(mod);
-
-    if (formState.tab) {
-      currentTab = formState.tab;
-      document.querySelectorAll('#tabs-mount .tab').forEach(t =>
-        t.classList.toggle('active', t.dataset.type === formState.tab)
-      );
-    }
-    
-    setTimeout(() => {
-      const form = document.getElementById('issue-form');
-      if (form && formState.data) {
-        Object.entries(formState.data).forEach(([key, value]) => {
-          const input = form.querySelector(`[name="${key}"]`);
-          if (input) {
-            input.value = value;
-          }
-        });
-        FormValidator.initValidation(form); // re-enables the submit button once fields are filled
-      }
-      localStorage.removeItem('cfi_form_state');
-    }, 100);
-    
+    localStorage.setItem('cfi_steam', JSON.stringify(steamState));
   } catch (e) {
-    console.error('Failed to restore form state:', e);
-    localStorage.removeItem('cfi_form_state');
+    console.warn('Could not save Steam session:', e);
   }
 }
 
