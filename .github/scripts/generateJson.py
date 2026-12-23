@@ -1,6 +1,7 @@
 import os
 import requests
 import json
+import random
 import re
 import time
 from bs4 import BeautifulSoup
@@ -34,14 +35,11 @@ STEAM_MAX_WORKERS = 1  # For Steam requests (rate limited)
 STEAM_REQUESTS_PER_MINUTE = 6   # Reduced from 9 to be gentler on Steam
 RATE_WINDOW = 65  # seconds
 
-# Maximum total time (seconds) to keep retrying a single mod before giving up.
-# Prevents an infinite loop if Steam throttles indefinitely.
-STEAM_MAX_RETRY_SECONDS = 600  # 10 minutes per mod
-
-STEAM_MAX_EMPTY_RETRIES = 3
-
-# Deliberate pause between each mod to avoid looking like a burst to Steam
-INTER_MOD_SLEEP = 30  # seconds
+# Steam Web API
+STEAM_API_URL = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
+STEAM_API_BATCH_SIZE = 50
+STEAM_API_RETRY_DELAYS = [10, 30, 60]  # seconds
+STEAM_BANNER_PARAMS = "?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"
 
 # GitHub Actions logging helpers
 def gh_group(title):
@@ -350,20 +348,45 @@ def get_workshop_id_from_repo(repo):
     return (None, False, None)
 
 # ============================================================
-# STEAM WORKSHOP SCRAPING
+# STEAM WORKSHOP DATA
 # ============================================================
 
-def get_workshop_title(soup):
-    title_div = soup.find("div", class_="workshopItemTitle")
-    if title_div:
-        return title_div.text.strip()
-    return None
+def request_workshop_batch(workshop_ids):
+    """Request one batch of workshop items from the Steam Web API"""
+    payload = {"itemcount": len(workshop_ids)}
+    for idx, workshop_id in enumerate(workshop_ids):
+        payload[f"publishedfileids[{idx}]"] = workshop_id
 
-def get_workshop_image(soup):
-    img = soup.find("img", {"id": "previewImageMain"})
-    if img and img.get("src"):
-        return img["src"]
-    return None
+    for delay in STEAM_API_RETRY_DELAYS + [None]:
+        try:
+            r = requests.post(STEAM_API_URL, data=payload, timeout=30)
+            r.raise_for_status()
+            return r.json()["response"]["publishedfiledetails"]
+        except Exception as e:
+            if delay is None:
+                gh_error(f"Steam API request failed, giving up: {e}")
+                return []
+            gh_warning(f"Steam API request failed, retrying in {delay}s: {e}")
+            time.sleep(delay)
+
+def get_workshop_details(workshop_ids):
+    """Fetch title, subscribers and banner for all workshop items.
+    Returns a dict of workshop_id -> details"""
+    details = {}
+    for start in range(0, len(workshop_ids), STEAM_API_BATCH_SIZE):
+        for item in request_workshop_batch(workshop_ids[start:start + STEAM_API_BATCH_SIZE]):
+            if item.get("result") != 1 or not item.get("title"):
+                gh_warning(f"Steam returned no details for workshop item {item.get('publishedfileid')}")
+                continue
+            banner = item.get("preview_url") or ""
+            if banner and "?" not in banner:
+                banner += STEAM_BANNER_PARAMS
+            details[str(item["publishedfileid"])] = {
+                "title": item["title"].strip(),
+                "subs": item.get("subscriptions"),
+                "banner": banner
+            }
+    return details
 
 def extract_youtube_videos(soup):
     video_links = []
@@ -376,119 +399,60 @@ def extract_youtube_videos(soup):
                 video_links.append(link)
     return video_links
 
-def get_workshop_data(steam_url):
-    """Fetch workshop data with proactive rate limiting and persistent 429 backoff.
+def update_videos(mods):
+    """Refresh video links for highlighted mods from their workshop pages.
+    Stops at the first 429, leaving the remaining mods with their existing videos."""
+    highlights = [mod for mod in mods if mod["highlight"]]
+    random.shuffle(highlights)
+    updated = 0
 
-    On a 429 we keep retrying with exponential backoff (capped at 5 min per
-    wait) until STEAM_MAX_RETRY_SECONDS have elapsed in total, then give up.
-    Non-429 errors get up to 3 fast retries before giving up.
-    """
-    deadline = time.time() + STEAM_MAX_RETRY_SECONDS
-    attempt = 0
-    empty_attempts = 0
-    backoff = 30  # initial 429 backoff in seconds
-
-    while time.time() < deadline:
+    for mod in highlights:
+        steam_limiter.acquire()
         try:
-            # ALWAYS rate limit before making request
-            steam_limiter.acquire()
-
             headers = {
                 "User-Agent": "Mozilla/5.0",
                 "Accept-Language": "en-US,en;q=0.9"
             }
-            r = requests.get(steam_url, headers=headers, timeout=15)
+            r = requests.get(mod["steam_url"], headers=headers, timeout=15)
+        except requests.RequestException as e:
+            gh_warning(f"Could not load workshop page for {mod['name']}: {e}")
+            continue
 
-            if r.status_code == 429:
-                elapsed = time.time() - (deadline - STEAM_MAX_RETRY_SECONDS)
-                remaining = deadline - time.time()
-                wait = min(backoff, remaining - 1)  # never wait past deadline
-                if wait <= 0:
-                    gh_warning(f"429 and deadline reached for {steam_url}, giving up")
-                    return "?", None, None, None
-                gh_warning(
-                    f"429 from Steam (attempt {attempt + 1}), "
-                    f"backing off {wait:.0f}s "
-                    f"({remaining:.0f}s remaining before timeout)..."
-                )
-                time.sleep(wait)
-                backoff = min(backoff * 2, 300)  # double each time, cap at 5 min
-                attempt += 1
-                continue
+        if r.status_code == 429:
+            gh_notice("Steam is rate limiting workshop pages, keeping existing videos for the rest")
+            break
 
-            if r.status_code != 200:
-                # Non-throttle errors: give up quickly (3 fast retries)
-                if attempt < 3:
-                    time.sleep(5 * (attempt + 1))
-                    attempt += 1
-                    continue
-                gh_warning(f"HTTP {r.status_code} for {steam_url} after {attempt} attempts, giving up")
-                return "?", None, None, None
+        soup = BeautifulSoup(r.text, "html.parser")
+        if r.status_code != 200 or not soup.find("div", class_="workshopItemTitle"):
+            continue
 
-            # Success — parse the page
-            soup = BeautifulSoup(r.text, "html.parser")
+        mod["videos"] = extract_youtube_videos(soup)
+        updated += 1
 
-            sub_count = "?"
-            for table in soup.find_all("table", class_="stats_table"):
-                for row in table.find_all("tr"):
-                    cols = row.find_all("td")
-                    if len(cols) == 2 and "Subscribers" in cols[1].text:
-                        sub_count = cols[0].text.strip().replace(",", "")
-                        break
-
-            title = get_workshop_title(soup)
-
-            if not title or not sub_count.isdigit():
-                wait = 15 * (empty_attempts + 1)
-                if empty_attempts < STEAM_MAX_EMPTY_RETRIES and time.time() + wait < deadline:
-                    empty_attempts += 1
-                    gh_warning(f"No stats on page for {steam_url} (retry {empty_attempts}/{STEAM_MAX_EMPTY_RETRIES} in {wait}s)")
-                    time.sleep(wait)
-                    continue
-                gh_warning(f"Still no stats on page for {steam_url}, giving up")
-
-            image = get_workshop_image(soup)
-            video_links = extract_youtube_videos(soup)
-
-            return sub_count, title, image, video_links
-
-        except requests.exceptions.Timeout:
-            if attempt < 3:
-                time.sleep(5 * (attempt + 1))
-                attempt += 1
-                continue
-            gh_warning(f"Timeout fetching {steam_url} after {attempt} attempts, giving up")
-            return "?", None, None, None
-        except Exception as e:
-            if attempt < 3:
-                time.sleep(5 * (attempt + 1))
-                attempt += 1
-                continue
-            gh_warning(f"Error fetching {steam_url}: {e}, giving up")
-            return "?", None, None, None
-
-    gh_warning(f"Deadline exceeded for {steam_url} ({STEAM_MAX_RETRY_SECONDS}s), giving up")
-    return "?", None, None, None
+    print(f"Refreshed videos for {updated}/{len(highlights)} highlighted mods")
 
 # ============================================================
 # PROCESS SINGLE MOD
 # ============================================================
 
-def process_mod(repo, existing_banners=None, existing_mods=None):
+def resolve_workshop_ref(repo, existing_mods):
+    """Find a repo's workshop ID, falling back to the previous run if GitHub fails"""
+    try:
+        return get_workshop_id_from_repo(repo)
+    except requests.RequestException as e:
+        gh_warning(f"Could not check workshop.txt for {repo['name']}: {e}")
+        steam_url = existing_mods.get(repo["html_url"], {}).get("steam_url", "")
+        match = re.search(r'id=(\d+)', steam_url)
+        return (match.group(1), False, steam_url) if match else (None, False, None)
+
+def process_mod(repo, workshop_ref, workshop_details, existing_banners=None, existing_mods=None):
     """Process a single mod - used for concurrent execution"""
     github_url = repo["html_url"]
     repo_name = repo["name"]
     previous = (existing_mods or {}).get(github_url, {})
     cached_banner = (existing_banners or {}).get(github_url)
 
-    try:
-        workshop_id, is_highlight, steam_url = get_workshop_id_from_repo(repo)
-    except requests.RequestException as e:
-        gh_warning(f"Could not check workshop.txt for {repo_name}: {e}")
-        match = re.search(r'id=(\d+)', previous.get("steam_url", ""))
-        if not match:
-            return None
-        workshop_id, is_highlight, steam_url = match.group(1), False, previous["steam_url"]
+    workshop_id, is_highlight, steam_url = workshop_ref
 
     if not workshop_id:
         return None
@@ -499,8 +463,9 @@ def process_mod(repo, existing_banners=None, existing_mods=None):
     if previous and not re.search(rf'id={re.escape(workshop_id)}(?!\d)', previous.get("steam_url", "")):
         previous = {}
 
-    subs_str, title, banner, video_links = get_workshop_data(steam_url)
-    subs = int(subs_str) if subs_str.isdigit() else None
+    details = workshop_details.get(workshop_id, {})
+    title = details.get("title")
+    subs = details.get("subs")
     stale = not title or subs is None
 
     name = title or previous.get("name") or (repo_name if is_highlight else None)
@@ -514,8 +479,8 @@ def process_mod(repo, existing_banners=None, existing_mods=None):
         "name": name,
         "steam_url": steam_url,
         "repo_url": github_url,
-        "banner": banner or cached_banner or "",
-        "videos": (video_links or []) if title else previous.get("videos", []),
+        "banner": details.get("banner") or cached_banner or "",
+        "videos": previous.get("videos", []),
         "highlight": bool(is_highlight),
         "workshop_id": workshop_id,
         "repo_obj": repo,  # Store for GitHub stats fetching
@@ -566,6 +531,13 @@ def generate_json(repos):
         print(f"Queue last updated: {steam_retry_timestamp}")
     gh_endgroup()
 
+    gh_group("Fetching Steam Workshop Data")
+    workshop_refs = {repo["html_url"]: resolve_workshop_ref(repo, existing_mods) for repo in repos}
+    workshop_ids = list(dict.fromkeys(ref[0] for ref in workshop_refs.values() if ref[0]))
+    workshop_details = get_workshop_details(workshop_ids)
+    gh_notice(f"Steam returned data for {len(workshop_details)}/{len(workshop_ids)} workshop items")
+    gh_endgroup()
+
     # FIRST PASS: Process highlights concurrently (but rate limited)
     gh_group("FIRST PASS: Processing highlighted mods")
     highlight_repos = [repo for repo in repos if repo.get("homepage", "") and "steamcommunity.com" in repo.get("homepage", "")]
@@ -585,13 +557,12 @@ def generate_json(repos):
     total_highlights = len(highlight_repos)
     print(f"Found {total_highlights} highlighted repos to process")
     print(f"Processing with {STEAM_MAX_WORKERS} concurrent workers...")
-    print(f"Rate limit: {STEAM_REQUESTS_PER_MINUTE} requests per minute\n")
     
     completed = 0
     success_count = 0
     
     with ThreadPoolExecutor(max_workers=STEAM_MAX_WORKERS) as executor:
-        future_to_repo = {executor.submit(process_mod, repo, existing_banners, existing_mods): repo for repo in highlight_repos}
+        future_to_repo = {executor.submit(process_mod, repo, workshop_refs[repo["html_url"]], workshop_details, existing_banners, existing_mods): repo for repo in highlight_repos}
         
         for idx, future in enumerate(as_completed(future_to_repo), 1):
             repo = future_to_repo[future]
@@ -616,10 +587,6 @@ def generate_json(repos):
             except Exception as e:
                 gh_error(f"Failed to process {repo['name']}: {e}")
                 print(f"ERROR - {e}")
-
-            # Pause between mods to avoid Steam seeing bursts
-            if idx < total_highlights:
-                time.sleep(INTER_MOD_SLEEP)
     
     gh_notice(f"Completed first pass: {success_count}/{total_highlights} highlights added")
     gh_endgroup()
@@ -644,7 +611,7 @@ def generate_json(repos):
     total_remaining = len(remaining_repos)
     
     with ThreadPoolExecutor(max_workers=STEAM_MAX_WORKERS) as executor:
-        future_to_repo = {executor.submit(process_mod, repo, existing_banners, existing_mods): repo for repo in remaining_repos}
+        future_to_repo = {executor.submit(process_mod, repo, workshop_refs[repo["html_url"]], workshop_details, existing_banners, existing_mods): repo for repo in remaining_repos}
         
         for future in as_completed(future_to_repo):
             repo = future_to_repo[future]
@@ -664,14 +631,15 @@ def generate_json(repos):
                     print(f"[+] {repo['name']}: {status}")
             except Exception as e:
                 gh_error(f"Failed to process {repo['name']}: {e}")
-
-            # Pause between mods to avoid Steam seeing bursts
-            if completed < total_remaining:
-                time.sleep(INTER_MOD_SLEEP)
     
     gh_notice(f"Completed second pass: {added} standard mods added")
     gh_endgroup()
 
+    gh_group("Refreshing Workshop Videos")
+    update_videos(mods)
+    gh_endgroup()
+
+    # Build steam retry queue: any mod still missing banner or subs gets queued for next run
     gh_group("Updating Steam Retry Queue")
     new_steam_retry = []
     for mod in mods:
