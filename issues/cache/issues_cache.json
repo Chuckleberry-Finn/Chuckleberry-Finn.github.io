@@ -142,19 +142,43 @@
         ]
       }
     ],
-    "timestamp": "2026-12-23T00:08:04.406992Z"
+    "timestamp": "2026-12-23T06:29:41.536909Z"
   },
   "Chuckleberry-Finn/errorMagnifier": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:04.757218Z"
+    "timestamp": "2026-12-23T06:29:41.843326Z"
   },
   "Chuckleberry-Finn/moddingAlertSystem": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:05.132686Z"
+    "timestamp": "2026-12-23T06:29:42.133552Z"
   },
   "Chuckleberry-Finn/EasyConfigChucked": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:05.492554Z"
+    "timestamp": "2026-12-23T06:29:42.426559Z"
+  },
+  "TEHE-Studios/ExpandedHelicopterEvents": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "TODO",
+        "html_url": "https://github.com/TEHE-Studios/ExpandedHelicopterEvents/issues/1",
+        "created_at": "2021-04-19T12:59:09Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": [
+          {
+            "name": "documentation",
+            "color": "0075ca"
+          },
+          {
+            "name": "idea",
+            "color": "a2eeef"
+          }
+        ]
+      }
+    ],
+    "timestamp": "2026-12-23T06:29:42.853620Z"
   },
   "Chuckleberry-Finn/SwapIt": {
     "issues": [
@@ -199,11 +223,26 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-23T00:08:05.952273Z"
+    "timestamp": "2026-12-23T06:29:43.271678Z"
+  },
+  "Gunworks-Gang/Gunworks-Gang": {
+    "issues": [
+      {
+        "number": 40,
+        "title": "Mixed ammo mismatch after vanilla unjamming (racking)",
+        "html_url": "https://github.com/Gunworks-Gang/Gunworks-Gang/issues/40",
+        "created_at": "2026-11-08T20:28:43Z",
+        "user": {
+          "login": "LtdJorge"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-23T06:29:43.767798Z"
   },
   "Chuckleberry-Finn/You-Drive-I-Sleep": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:06.337731Z"
+    "timestamp": "2026-12-23T06:29:44.076846Z"
   },
   "Chuckleberry-Finn/Night-Vision-Chucked": {
     "issues": [
@@ -233,7 +272,7 @@
         ]
       }
     ],
-    "timestamp": "2026-12-23T00:08:06.849421Z"
+    "timestamp": "2026-12-23T06:29:44.514490Z"
   },
   "Chuckleberry-Finn/zomboid-cnd-speech": {
     "issues": [
@@ -328,7 +367,7 @@
         ]
       }
     ],
-    "timestamp": "2026-12-23T00:08:07.372648Z"
+    "timestamp": "2026-12-23T06:29:44.971698Z"
   },
   "Chuckleberry-Finn/MGRS-FMCCYAYFGLE": {
     "issues": [
@@ -343,7 +382,7 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-23T00:08:07.860620Z"
+    "timestamp": "2026-12-23T06:29:45.389143Z"
   },
   "Chuckleberry-Finn/game-night": {
     "issues": [
@@ -498,15 +537,15 @@
         ]
       }
     ],
-    "timestamp": "2026-12-23T00:08:08.416904Z"
+    "timestamp": "2026-12-23T06:29:45.853114Z"
   },
   "Chuckleberry-Finn/Named-Literature": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:08.809391Z"
+    "timestamp": "2026-12-23T06:29:46.170997Z"
   },
   "Chuckleberry-Finn/Zombies-Hear-Your-Microphone": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:09.102607Z"
+    "timestamp": "2026-12-23T06:29:46.418694Z"
   },
   "Chuckleberry-Finn/interactive-tailoring": {
     "issues": [
@@ -521,7 +560,7 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-23T00:08:09.536849Z"
+    "timestamp": "2026-12-23T06:29:46.838517Z"
   },
   "Chuckleberry-Finn/pz-shops": {
     "issues": [
@@ -641,19 +680,23 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-23T00:08:10.394515Z"
+    "timestamp": "2026-12-23T06:29:47.360016Z"
   },
   "Chuckleberry-Finn/RebalancedCalorieBurning": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:10.775577Z"
+    "timestamp": "2026-12-23T06:29:47.620076Z"
   },
   "Chuckleberry-Finn/aprilFoolsPZ2024": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:11.128150Z"
+    "timestamp": "2026-12-23T06:29:47.913163Z"
   },
   "Chuckleberry-Finn/zone-api-chucked": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:11.475810Z"
+    "timestamp": "2026-12-23T06:29:48.211356Z"
+  },
+  "Chuckleberry-Finn/Display-Roles-In-Chat": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:48.515914Z"
   },
   "Chuckleberry-Finn/ZombieZones": {
     "issues": [
@@ -668,134 +711,165 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-23T00:08:11.988681Z"
+    "timestamp": "2026-12-23T06:29:48.925290Z"
   },
   "Chuckleberry-Finn/Tuck-and-Roll": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:12.376895Z"
+    "timestamp": "2026-12-23T06:29:49.243616Z"
   },
   "Chuckleberry-Finn/zomboidPaper": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:12.645670Z"
+    "timestamp": "2026-12-23T06:29:49.533457Z"
+  },
+  "ssjshields/pz-map-item-animations": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:49.847947Z"
   },
   "Chuckleberry-Finn/zombies-trip-over-zombies": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:12.991219Z"
+    "timestamp": "2026-12-23T06:29:50.162258Z"
   },
   "Chuckleberry-Finn/Game-night---Battleship": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:13.356179Z"
+    "timestamp": "2026-12-23T06:29:50.480347Z"
   },
   "Chuckleberry-Finn/gameNightDominos": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:13.628464Z"
+    "timestamp": "2026-12-23T06:29:50.781752Z"
+  },
+  "Chuckleberry-Finn/GameNight-OneBulletGame": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:51.088897Z"
+  },
+  "oppolla/divination-pack": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:51.404372Z"
   },
   "Chuckleberry-Finn/gameNightDND": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:13.926379Z"
+    "timestamp": "2026-12-23T06:29:51.705050Z"
   },
   "Chuckleberry-Finn/gameNight-Whodunit": {
     "issues": [],
-    "timestamp": "2026-12-23T00:08:14.304912Z"
+    "timestamp": "2026-12-23T06:29:52.005476Z"
   },
-  "Chuckleberry-Finn/gameNightCyberPunk": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:14.602261Z"
-  },
-  "Chuckleberry-Finn/game-night-spiffoTC": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:14.972036Z"
-  },
-  "Chuckleberry-Finn/big-bad-beavers-berserk": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:15.454770Z"
-  },
-  "Chuckleberry-Finn/game-night-Yu-Spiff-oh": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:15.808837Z"
-  },
-  "Chuckleberry-Finn/Carjacking": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:16.149970Z"
-  },
-  "Chuckleberry-Finn/PZLastStandTogether": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:16.512932Z"
-  },
-  "Chuckleberry-Finn/NoDamageFromTrees": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:16.891585Z"
-  },
-  "Chuckleberry-Finn/gameNight-covertNames": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:17.281428Z"
-  },
-  "Chuckleberry-Finn/AutoEat": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:17.628368Z"
-  },
-  "Chuckleberry-Finn/gameNight-americana": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:17.976526Z"
-  },
-  "Chuckleberry-Finn/pz-factionBanking": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:18.369389Z"
-  },
-  "Chuckleberry-Finn/Vanilla-Weapons-Expanded": {
+  "Project-Zomboid-Community-Modding/pz-community-modding": {
     "issues": [
       {
-        "number": 1,
-        "title": "Fix In-Hand Orientation For Some Weapons",
-        "html_url": "https://github.com/Chuckleberry-Finn/Vanilla-Weapons-Expanded/issues/1",
-        "created_at": "2021-06-04T12:04:56Z",
+        "number": 76,
+        "title": "Storage key in distribution doesn't exsist",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/76",
+        "created_at": "2024-07-23T18:05:00Z",
         "user": {
           "login": "Chuckleberry-Finn"
         },
         "labels": []
-      }
-    ],
-    "timestamp": "2026-12-23T00:08:18.728190Z"
-  },
-  "Chuckleberry-Finn/roll-command-plus": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:19.103947Z"
-  },
-  "Chuckleberry-Finn/Aint-Trippin-Just-Sprintin": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:19.375233Z"
-  },
-  "Chuckleberry-Finn/Dynamic-Weapon-Endurance-Modifier": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:19.737130Z"
-  },
-  "Chuckleberry-Finn/containerLockout": {
-    "issues": [],
-    "timestamp": "2026-12-23T00:08:20.085897Z"
-  },
-  "TEHE-Studios/ExpandedHelicopterEvents": {
-    "issues": [
+      },
       {
-        "number": 1,
-        "title": "TODO",
-        "html_url": "https://github.com/TEHE-Studios/ExpandedHelicopterEvents/issues/1",
-        "created_at": "2021-04-19T12:59:09Z",
+        "number": 75,
+        "title": "Vanilla foraging code can give too many items",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/75",
+        "created_at": "2024-04-19T12:31:42Z",
+        "user": {
+          "login": "HugoQwerty"
+        },
+        "labels": []
+      },
+      {
+        "number": 73,
+        "title": "Add a way for spawning zombies with different stats.",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/73",
+        "created_at": "2024-03-25T12:57:16Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      },
+      {
+        "number": 72,
+        "title": "Make a global modData viewer for MP cases.",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/72",
+        "created_at": "2024-03-11T12:06:13Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      },
+      {
+        "number": 68,
+        "title": "Make active cheats save along with the layout",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/68",
+        "created_at": "2024-02-19T17:17:53Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      },
+      {
+        "number": 67,
+        "title": "Brushtool Improvements",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/67",
+        "created_at": "2023-12-29T15:46:27Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      },
+      {
+        "number": 65,
+        "title": "Lootzed could use Inventoryitem container support",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/65",
+        "created_at": "2023-09-11T00:15:48Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      },
+      {
+        "number": 63,
+        "title": "Adds the context menu for InventoryContainer that can be worn",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/63",
+        "created_at": "2023-08-03T15:45:56Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      },
+      {
+        "number": 58,
+        "title": "Candidate for framework/patch: context menus in general",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/58",
+        "created_at": "2023-07-13T04:02:08Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      },
+      {
+        "number": 57,
+        "title": "Util function: hashing for checksum purposes",
+        "html_url": "https://github.com/Project-Zomboid-Community-Modding/pz-community-modding/issues/57",
+        "created_at": "2023-07-10T19:44:04Z",
         "user": {
           "login": "Chuckleberry-Finn"
         },
         "labels": [
           {
-            "name": "documentation",
-            "color": "0075ca"
-          },
-          {
-            "name": "idea",
-            "color": "a2eeef"
+            "name": "!frameworks",
+            "color": "000000"
           }
         ]
       }
     ],
-    "timestamp": "2026-12-23T00:08:20.537058Z"
+    "timestamp": "2026-12-23T06:29:52.555149Z"
+  },
+  "Chuckleberry-Finn/gameNightCyberPunk": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:52.873055Z"
+  },
+  "Chuckleberry-Finn/game-night-spiffoTC": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:53.187783Z"
   },
   "Chuckleberry-Finn/Bard-To-The-Bone": {
     "issues": [
@@ -810,6 +884,92 @@
         "labels": []
       }
     ],
-    "timestamp": "2026-12-23T00:08:21.011726Z"
+    "timestamp": "2026-12-23T06:29:53.596623Z"
+  },
+  "Chuckleberry-Finn/big-bad-beavers-berserk": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:53.887762Z"
+  },
+  "Chuckleberry-Finn/ZombiesDropGames": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:54.185152Z"
+  },
+  "Chuckleberry-Finn/game-night-Yu-Spiff-oh": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:54.583961Z"
+  },
+  "Chuckleberry-Finn/Carjacking": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:54.916327Z"
+  },
+  "Chuckleberry-Finn/PZLastStandTogether": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:55.212251Z"
+  },
+  "Chuckleberry-Finn/NoDamageFromTrees": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:55.523740Z"
+  },
+  "Chuckleberry-Finn/gameNight-covertNames": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:55.847955Z"
+  },
+  "Chuckleberry-Finn/AutoEat": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:56.170823Z"
+  },
+  "Chuckleberry-Finn/gameNight-americana": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:56.471336Z"
+  },
+  "Chuckleberry-Finn/pz-factionBanking": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:56.763068Z"
+  },
+  "Chuckleberry-Finn/Vanilla-Weapons-Expanded": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "Fix In-Hand Orientation For Some Weapons",
+        "html_url": "https://github.com/Chuckleberry-Finn/Vanilla-Weapons-Expanded/issues/1",
+        "created_at": "2021-06-04T12:04:56Z",
+        "user": {
+          "login": "Chuckleberry-Finn"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-23T06:29:57.183098Z"
+  },
+  "Chuckleberry-Finn/proximity-invites": {
+    "issues": [
+      {
+        "number": 1,
+        "title": "Invite Distance",
+        "html_url": "https://github.com/Chuckleberry-Finn/proximity-invites/issues/1",
+        "created_at": "2024-12-31T00:29:47Z",
+        "user": {
+          "login": "RegulaPlayer"
+        },
+        "labels": []
+      }
+    ],
+    "timestamp": "2026-12-23T06:29:57.602752Z"
+  },
+  "Chuckleberry-Finn/roll-command-plus": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:57.909902Z"
+  },
+  "Chuckleberry-Finn/Aint-Trippin-Just-Sprintin": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:58.222796Z"
+  },
+  "Chuckleberry-Finn/Dynamic-Weapon-Endurance-Modifier": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:58.518333Z"
+  },
+  "Chuckleberry-Finn/containerLockout": {
+    "issues": [],
+    "timestamp": "2026-12-23T06:29:58.759548Z"
   }
 }
