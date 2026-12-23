@@ -1,18 +1,15 @@
 import os
 import requests
 import json
-import random
 import re
 import time
-from bs4 import BeautifulSoup
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from threading import Lock
-from collections import deque
 
 # CONFIG
 GITHUB_USERNAME = "Chuckleberry-Finn"
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+STEAM_API_KEY = os.environ.get("STEAM_API_KEY", "")
 
 # Resolve paths relative to the repo root (two levels up from this script)
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -29,17 +26,13 @@ GITHUB_API_LIMIT = 55  # Conservative limit (actual is 60/hour)
 IS_GITHUB_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 
 # Concurrency settings
-STEAM_MAX_WORKERS = 1  # For Steam requests (rate limited)
+STEAM_MAX_WORKERS = 1
 LOOKUP_MAX_WORKERS = 8  # For workshop.txt and banner checks
 
-# Rate limiting - PROACTIVE from the start
-STEAM_REQUESTS_PER_MINUTE = 6   # Reduced from 9 to be gentler on Steam
-RATE_WINDOW = 65  # seconds
-
 # Steam Web API
-STEAM_API_URL = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
-STEAM_API_BATCH_SIZE = 50
-STEAM_VIDEO_CHECKS_PER_RUN = 5
+STEAM_PUBLIC_URL = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
+STEAM_KEYED_URL = "https://api.steampowered.com/IPublishedFileService/GetDetails/v1/"
+STEAM_API_BATCH_SIZE = 100
 STEAM_API_RETRY_DELAYS = [10, 30, 60]  # seconds
 STEAM_BANNER_PARAMS = "?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"
 
@@ -78,43 +71,6 @@ def gh_error(message):
         print(f"::error::{message}")
     else:
         print(f"✗ {message}")
-
-class RateLimiter:
-    """Thread-safe rate limiter using sliding window"""
-    def __init__(self, max_requests, window_seconds):
-        self.max_requests = max_requests
-        self.window = window_seconds
-        self.requests = deque()
-        self.lock = Lock()
-    
-    def acquire(self):
-        """Wait until we can make a request within rate limits"""
-        with self.lock:
-            now = time.time()
-            
-            # Remove requests outside the window
-            while self.requests and now - self.requests[0] >= self.window:
-                self.requests.popleft()
-            
-            # If at capacity, wait for the oldest request to age out
-            if len(self.requests) >= self.max_requests:
-                sleep_time = self.window - (now - self.requests[0]) + 0.1
-                if sleep_time > 0:
-                    if IS_GITHUB_ACTIONS:
-                        print(f"Rate limit: waiting {sleep_time:.1f}s... ({len(self.requests)}/{self.max_requests} requests in window)")
-                    else:
-                        print(f"Rate limit: waiting {sleep_time:.1f}s...")
-                    time.sleep(sleep_time)
-                    # Clean up again after sleeping
-                    now = time.time()
-                    while self.requests and now - self.requests[0] >= self.window:
-                        self.requests.popleft()
-            
-            # Record this request
-            self.requests.append(time.time())
-
-# Global rate limiter - always active
-steam_limiter = RateLimiter(STEAM_REQUESTS_PER_MINUTE, RATE_WINDOW)
 
 # ============================================================
 # QUEUE MANAGEMENT
@@ -360,85 +316,70 @@ def get_workshop_id_from_repo(repo):
 # STEAM WORKSHOP DATA
 # ============================================================
 
-def request_workshop_batch(workshop_ids):
-    """Request one batch of workshop items from the Steam Web API"""
-    payload = {"itemcount": len(workshop_ids)}
-    for idx, workshop_id in enumerate(workshop_ids):
-        payload[f"publishedfileids[{idx}]"] = workshop_id
+def request_workshop_batch(workshop_ids, use_key):
+    """Request one batch of workshop items, with videos included when using the key"""
+    payload = {f"publishedfileids[{idx}]": workshop_id for idx, workshop_id in enumerate(workshop_ids)}
 
     for delay in STEAM_API_RETRY_DELAYS + [None]:
         try:
-            r = requests.post(STEAM_API_URL, data=payload, timeout=30)
-            r.raise_for_status()
-            return r.json()["response"]["publishedfiledetails"]
+            if use_key:
+                r = requests.get(STEAM_KEYED_URL, headers={"x-webapi-key": STEAM_API_KEY},
+                                 params={**payload, "includeadditionalpreviews": "true"}, timeout=30)
+            else:
+                r = requests.post(STEAM_PUBLIC_URL, data={**payload, "itemcount": len(workshop_ids)}, timeout=30)
+
+            if r.status_code == 200:
+                return r.json()["response"]["publishedfiledetails"]
+            error = f"HTTP {r.status_code}"
+            if r.status_code in (401, 403):
+                delay = None
         except Exception as e:
-            if delay is None:
-                gh_error(f"Steam API request failed, giving up: {e}")
-                return []
-            gh_warning(f"Steam API request failed, retrying in {delay}s: {e}")
-            time.sleep(delay)
+            error = type(e).__name__
+
+        if delay is None:
+            gh_warning(f"Steam API request failed, giving up: {error}")
+            return []
+        gh_warning(f"Steam API request failed, retrying in {delay}s: {error}")
+        time.sleep(delay)
+
+def request_workshop_items(workshop_ids, use_key):
+    """Request all workshop items in batches"""
+    items = []
+    for start in range(0, len(workshop_ids), STEAM_API_BATCH_SIZE):
+        items.extend(request_workshop_batch(workshop_ids[start:start + STEAM_API_BATCH_SIZE], use_key))
+    return items
+
+def get_workshop_videos(item):
+    """Extract YouTube links from a workshop item's previews"""
+    previews = sorted(item.get("previews", []), key=lambda preview: preview.get("sortorder", 0))
+    video_ids = [preview["youtubevideoid"] for preview in previews if preview.get("youtubevideoid")]
+    return [f"https://www.youtube.com/watch?v={video_id}" for video_id in dict.fromkeys(video_ids)]
 
 def get_workshop_details(workshop_ids):
-    """Fetch title, subscribers and banner for all workshop items.
+    """Fetch title, subscribers, banner and videos for all workshop items.
     Returns a dict of workshop_id -> details"""
+    items = request_workshop_items(workshop_ids, True) if STEAM_API_KEY else []
+    if not any(item.get("subscriptions") for item in items):
+        gh_warning("Keyed Steam API unavailable, using the public API without videos")
+        items = request_workshop_items(workshop_ids, False)
+
+    has_previews = any(item.get("previews") for item in items)
     details = {}
-    for start in range(0, len(workshop_ids), STEAM_API_BATCH_SIZE):
-        for item in request_workshop_batch(workshop_ids[start:start + STEAM_API_BATCH_SIZE]):
-            if item.get("result") != 1 or not item.get("title"):
-                gh_warning(f"Steam returned no details for workshop item {item.get('publishedfileid')}")
-                continue
-            banner = item.get("preview_url") or ""
-            if banner and "?" not in banner:
-                banner += STEAM_BANNER_PARAMS
-            details[str(item["publishedfileid"])] = {
-                "title": item["title"].strip(),
-                "subs": item.get("subscriptions"),
-                "banner": banner
-            }
+    for item in items:
+        if item.get("result") != 1 or not item.get("title"):
+            gh_warning(f"Steam returned no details for workshop item {item.get('publishedfileid')}")
+            continue
+        banner = item.get("preview_url") or ""
+        if banner and "?" not in banner:
+            banner += STEAM_BANNER_PARAMS
+        details[str(item["publishedfileid"])] = {
+            "title": item["title"].strip(),
+            "subs": item.get("subscriptions"),
+            "banner": banner
+        }
+        if has_previews:
+            details[str(item["publishedfileid"])]["videos"] = get_workshop_videos(item)
     return details
-
-def extract_youtube_videos(soup):
-    video_links = []
-    for script in soup.find_all("script"):
-        if not script.string:
-            continue
-        for vid in re.findall(r'YOUTUBE_VIDEO_ID\s*:\s*"([a-zA-Z0-9_-]{11})"', script.string):
-            link = f"https://www.youtube.com/watch?v={vid}"
-            if link not in video_links:
-                video_links.append(link)
-    return video_links
-
-def update_videos(mods):
-    """Refresh video links for a random few highlighted mods from their workshop pages.
-    Stops at the first 429, leaving the remaining mods with their existing videos."""
-    highlights = [mod for mod in mods if mod["highlight"]]
-    selected = random.sample(highlights, min(STEAM_VIDEO_CHECKS_PER_RUN, len(highlights)))
-    updated = 0
-
-    for mod in selected:
-        steam_limiter.acquire()
-        try:
-            headers = {
-                "User-Agent": "Mozilla/5.0",
-                "Accept-Language": "en-US,en;q=0.9"
-            }
-            r = requests.get(mod["steam_url"], headers=headers, timeout=15)
-        except requests.RequestException as e:
-            gh_warning(f"Could not load workshop page for {mod['name']}: {e}")
-            continue
-
-        if r.status_code == 429:
-            gh_notice("Steam is rate limiting workshop pages, keeping existing videos for the rest")
-            break
-
-        soup = BeautifulSoup(r.text, "html.parser")
-        if r.status_code != 200 or not soup.find("div", class_="workshopItemTitle"):
-            continue
-
-        mod["videos"] = extract_youtube_videos(soup)
-        updated += 1
-
-    print(f"Refreshed videos for {updated}/{len(selected)} checked mods")
 
 # ============================================================
 # PROCESS SINGLE MOD
@@ -489,7 +430,7 @@ def process_mod(repo, workshop_ref, workshop_details, existing_banners=None, exi
         "steam_url": steam_url,
         "repo_url": github_url,
         "banner": details.get("banner") or cached_banner or "",
-        "videos": previous.get("videos", []),
+        "videos": details.get("videos", previous.get("videos", [])),
         "highlight": bool(is_highlight),
         "workshop_id": workshop_id,
         "repo_obj": repo,  # Store for GitHub stats fetching
@@ -645,10 +586,6 @@ def generate_json(repos):
                 gh_error(f"Failed to process {repo['name']}: {e}")
     
     gh_notice(f"Completed second pass: {added} standard mods added")
-    gh_endgroup()
-
-    gh_group("Refreshing Workshop Videos")
-    update_videos(mods)
     gh_endgroup()
 
     # Build steam retry queue: any mod still missing banner or subs gets queued for next run
