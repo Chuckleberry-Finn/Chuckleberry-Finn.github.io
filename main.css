@@ -249,6 +249,34 @@ body {
   border-radius: 4px;
 }
 
+.mod-features {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+.mod-features:empty {
+  display: none;
+}
+
+.mod-features li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-80);
+}
+
+.mod-features li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+}
+
 .mod-stats {
   display: none;
 }
@@ -471,6 +499,7 @@ body {
 
 .support-button {
   flex: 1;
+  gap: 0.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -618,6 +647,52 @@ body {
 #kofi-flying-close:hover {
   background: var(--primary-20);
   transform: scale(1.2);
+}
+
+#kofi-stop {
+  display: none;
+  flex: 0 0 auto;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--bg-raised);
+  border: 2px solid #ff3366;
+  border-radius: 50%;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  animation: kofi-stop-glow 1.6s linear infinite;
+  transition: background 0.2s, transform 0.15s;
+}
+
+#kofi-stop.active {
+  display: flex;
+}
+
+@media (max-width: 700px) {
+  .support-link-row {
+    flex-wrap: wrap;
+  }
+}
+
+#kofi-stop:hover,
+#kofi-stop:focus-visible {
+  background: var(--primary-20);
+  transform: scale(1.1);
+}
+
+@keyframes kofi-stop-glow {
+  0%, 100% { border-color: #ff3366; box-shadow: 0 0 8px 2px #ff336699; }
+  14%      { border-color: #ff8800; box-shadow: 0 0 8px 2px #ff880099; }
+  28%      { border-color: #ffe000; box-shadow: 0 0 8px 2px #ffe00099; }
+  42%      { border-color: #00e060; box-shadow: 0 0 8px 2px #00e06099; }
+  57%      { border-color: #00b4ff; box-shadow: 0 0 8px 2px #00b4ff99; }
+  71%      { border-color: #8844ff; box-shadow: 0 0 8px 2px #8844ff99; }
+  85%      { border-color: #ff44cc; box-shadow: 0 0 8px 2px #ff44cc99; }
 }
 
 @keyframes kofi-color-shift {

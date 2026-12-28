@@ -1,0 +1,438 @@
+{
+  "Skill-Recovery-Journal": {
+    "brief": "Lore-friendly(ish) solution to the loss of a character. Craftable journals which allow the recovery of skills and recipes.",
+    "features": [
+      "Records skill XP and known recipes, plus kill counts if enabled.",
+      "Bound from a notebook or journal, glue, leather strips and thread.",
+      "Set how much XP is recovered, overall or per skill category.",
+      "Optional limits, such as single-use XP or ignoring TV and VHS gains.",
+      "Ownership checks stop players sharing journals in multiplayer.",
+      "Skill panel shows what's recorded and what's recoverable.",
+      "Admin panel to view, edit and respawn journals (B42)"
+    ]
+  },
+  "errorMagnifier": {
+    "brief": "Creates a button when an error occurs. Makes error reporting clear and easy for less tech-savvy.",
+    "features": [
+      "Button appears in-game when an error happens.",
+      "Groups errors by the mod that caused them.",
+      "Copy a single error, one mod's errors, or everything.",
+      "Can include your mod list and system specs.",
+      "Lets mod authors attach their own debug reports."
+    ]
+  },
+  "moddingAlertSystem": {
+    "brief": "Utility mod used for news and updates to mods I authored. Or any other mod utilizing my ChangeLog.txt format.",
+    "features": [
+      "Collapsible news window on the main and pause menus.",
+      "Marks unread updates in red.",
+      "Scroll through recent changes from every supported mod.",
+      "Reads plain text, Markdown and BBCode changelogs.",
+      "Custom link buttons for each mod.",
+      "Fills in the Steam change notes when authors upload."
+    ]
+  },
+  "EasyConfigChucked": {
+    "brief": "Easy to use custom mod menu API. Adds MP sensitive custom mod-options.",
+    "features": [
+      "Adds mod settings to the game's options screen.",
+      "Supports tick boxes, dropdowns, sliders and number fields.",
+      "Server settings sync to every player.",
+      "Only hosts and admins can change server settings."
+    ]
+  },
+  "ExpandedHelicopterEvents": {
+    "brief": "This mod replaces the vanilla helicopter event with a more dynamic suite of events which are both challenging and fair.",
+    "features": [
+      "Events get more hostile as time goes on.",
+      "Hide from helicopters, or loot the ones that crash.",
+      "Gunfire and flares draw attention.",
+      "Event markers for nearby helicopters, crashes, and drops.",
+      "Voiced announcers, and AEBS radio chatter.",
+      "Frequency of each event type can be changed in sandbox options.",
+      "Optional sub-mods: Super Weird Edition, and Streamer Integration."
+    ]
+  },
+  "SwapIt": {
+    "brief": "Equipped weapons will swap places with hotslotted weapons instead of being put away.",
+    "features": [
+      "Swaps held and holstered weapons in one key press.",
+      "Press an empty slot to attach what you're holding.",
+      "Turn either behavior on or off for each slot.",
+      "Works with Fancy Handwork."
+    ]
+  },
+  "You-Drive-I-Sleep": {
+    "brief": "Be able to sleep while someone else is driving. Only to be used for long romantic road-trips with the bros.",
+    "features": [
+      "Sleep from the vehicle's radial menu while moving.",
+      "Still respects tiredness, pain, panic and server sleep rules.",
+      "The driver has to stop first."
+    ]
+  },
+  "Night-Vision-Chucked": {
+    "brief": "A continuation of eris' Night Vision mod, as well as framework and API. This mod does not have its own NV-goggles, you will need a supported mod, or a mod that utilizes this framework.",
+    "features": [
+      "Battery-powered goggles that drain with use.",
+      "Device window with a battery slot and brightness slider.",
+      "Control from the light radial menu or a custom key.",
+      "Different goggles have different range and battery life.",
+      "Thermal models outline zombies and players (B42)"
+    ]
+  },
+  "zomboid-cnd-speech": {
+    "brief": "This mod generates speech utilizing a number of conditions as well as some randomization to create dynamic dialogue.",
+    "features": [
+      "Hundreds of lines covering moods, combat, food, weather and more.",
+      "Being drunk, scared, or sick applies a filter to what you say. (Stutters, slurs, screams)",
+      "Memory system for callbacks to recent events.",
+      "Stays quiet when zombies are nearby.",
+      "Speech can attract zombies.",
+      "Turn categories off and set a cooldown."
+    ]
+  },
+  "MGRS-FMCCYAYFGLE": {
+    "brief": "A military grid reference system so you and your friends can make map call outs.",
+    "features": [
+      "Shows the grid square under your cursor on the world map.",
+      "Shows your current square when you hover over the minimap.",
+      "Three label styles: letter-number, number-number or letter-letter.",
+      "Switch the grid on or off in the map options."
+    ]
+  },
+  "game-night": {
+    "brief": "This mod adds a UI window in order to play card/board games. Interactions with the UI reflect those changes to the items in world.",
+    "features": [
+      "Chess, checkers, backgammon, poker and playing cards.",
+      "Optional sub-mods with more board and card games.",
+      "Shuffle, deal, flip, search and hold cards in your hand.",
+      "Dice and pieces with physics (B42)",
+      "See other players' cursors at the table.",
+      "Games turn up as loot, with an adjustable rate.",
+      "Framework for building your own games."
+    ]
+  },
+  "Named-Literature": {
+    "brief": "More flavor text and functionality for literature items found in game.",
+    "features": [
+      "Over 3,000 book titles, with newer ones (up to 1993) more common.",
+      "Titles match each book's genre or subject.",
+      "Real magazine and comic book titles too.",
+      "Publication dates in the tooltip (B42)",
+      "Consistent cover colors for each title.",
+      "Mix with vanilla titles or replace them."
+    ]
+  },
+  "Zombies-Hear-Your-Microphone": {
+    "brief": "Zombies can hear your microphone/proximity chat.",
+    "features": [
+      "The louder you are, the further it carries.",
+      "Works in Singleplayer and Multiplayer.",
+      "Sandbox options to bypass/enforce VOIP settings.",
+      "Sneaking, skills, and traits can impact the radius.",
+      "Optional visible radius indicator."
+    ]
+  },
+  "interactive-tailoring": {
+    "brief": "Interactive tailoring minigame. Match pieces of fabric to earn more XP.",
+    "features": [
+      "Hands-on tailoring window when you inspect clothing.",
+      "Matching a hole's shape earns bonus XP.",
+      "Patch holes or add padding from the same screen.",
+      "Shows holes, blood and protection for each body part.",
+      "Adjustable bonus XP and interface size."
+    ]
+  },
+  "pz-shops": {
+    "brief": "In-game configurable admin or player shops.",
+    "features": [
+      "Turn containers into shops while the game is running.",
+      "Optional player-owned shops, set up with craftable deeds.",
+      "Personal wallets, cash and store credit, or pure barter.",
+      "Restocking, resale and buyback rates.",
+      "Condition rules for items you buy from players.",
+      "Several listings per item, with category tabs.",
+      "Export and import your shop setups."
+    ]
+  },
+  "RebalancedCalorieBurning": {
+    "brief": "Add more calorie burning conditional on players' actions.",
+    "features": [
+      "Adds ONTO the base game's calorie burning.",
+      "Carrying items burns more calories.",
+      "Sitting down burns less than standing still.",
+      "Multipliers for idle, walking, running, sprinting, sleeping, sitting, and timed actions."
+    ]
+  },
+  "aprilFoolsPZ2024": {
+    "brief": "Fixes all of your errors.* (*Only tested during the first week of April.)",
+    "features": [
+      "Does nothing for the rest of the year.",
+      "Only runs once per year.",
+      "Harmless, promise."
+    ]
+  },
+  "zone-api-chucked": {
+    "brief": "An API (utility mod) that allows modders to make use of 'zones' that admins can modify on the fly.",
+    "features": [
+      "Draw, move and resize zones on the map (B42)",
+      "Zones update for every player straight away.",
+      "Import and export zone setups.",
+      "Permission checks for each zone type.",
+      "Mod authors can register their own zone types."
+    ]
+  },
+  "Display-Roles-In-Chat": {
+    "brief": "Vanilla roles are displayed in chat. (Admin, GM, Moderator, etc)",
+    "features": [
+      "Shows admin, moderator, overseer, GM and observer.",
+      "Add custom roles and assign them to players.",
+      "Choose the color for every role.",
+      "Cosmetic only; it never changes permissions."
+    ]
+  },
+  "ZombieZones": {
+    "brief": "Modifiable zones for zombie behavior. Make Zombies sprint, shamble, or in between all with a controllable percentage.",
+    "features": [
+      "Mix sprinters, fast shamblers and shamblers by ratio.",
+      "Set the hours zombies are active in each zone.",
+      "Choose whether they crawl under vehicles.",
+      "Create and edit zones live.",
+      "Supports The Mutants (B42)",
+      "Requires Zone API Chucked."
+    ]
+  },
+  "Tuck-and-Roll": {
+    "brief": "Allow players to jump out of moving vehicles at their own risk.",
+    "features": [
+      "Tap E (or your interact key) quickly to jump out.",
+      "Injuries depend on speed: from scratches to fractures.",
+      "Nimble and protective clothing help.",
+      "Can enter/exit moving vehicles at low speeds."
+    ]
+  },
+  "zomboidPaper": {
+    "brief": "This is an API which allows \"paper\" via map items.",
+    "features": [
+      "Items with one or more illustrated pages.",
+      "Notes and symbols on each page.",
+      "Freehand drawing with Draw On The Map.",
+      "Drawing paper included."
+    ]
+  },
+  "zombies-trip-over-zombies": {
+    "brief": "Zombies trip over zombies/bodies on the floor.",
+    "features": [
+      "Trips on corpses and zombies on the ground.",
+      "Sandbox option for trip chance.",
+      "Can be limited to sprinters only."
+    ]
+  },
+  "Game-night---Battleship": {
+    "brief": "Add-On for GameNight. Naval guessing game for two players.",
+    "features": [
+      "Two boards, with five ships each.",
+      "Red and white pegs to track hits and misses.",
+      "Turn ships to fit your layout.",
+      "Requires Game Night."
+    ]
+  },
+  "gameNightDominos": {
+    "brief": "Add-On for GameNight. Adds a full set of dominos.",
+    "features": [
+      "28 pieces, double-six set.",
+      "Flip and turn each piece.",
+      "Requires Game Night."
+    ]
+  },
+  "GameNight-OneBulletGame": {
+    "brief": "Actually fires your weapon! Waste your bullets and your self!",
+    "features": [
+      "Not just RNG, actual simulated chambers.",
+      "Repeated fire comes with more risk. (If you don't re-roll the cylinder.)",
+      "Applies to all revolvers, modded ones included.",
+      "Actually uses ammo when fired.",
+      "Requires Game Night."
+    ]
+  },
+  "gameNightDND": {
+    "brief": "Includes a full tabletop RPG dice set, and interactive character sheets/drawing grid-paper.",
+    "features": [
+      "Dice from d4 to d20.",
+      "Character sheets and grid paper you can write on.",
+      "Pencils and erasers in the box.",
+      "Requires Game Night and Zomboid Paper API."
+    ]
+  },
+  "gameNight-Whodunit": {
+    "brief": "Mr. Buddy, the host of game night has been murdered! Can you determine who, with what, and where?",
+    "features": [
+      "Full board with 21 illustrated cards.",
+      "Six suspects and six weapons as playing pieces.",
+      "Requires Game Night."
+    ]
+  },
+  "gameNightCyberPunk": {
+    "brief": "Includes dice and interactive character sheets for sci-fi tabletop games.",
+    "features": [
+      "Themed d6 and d10 dice.",
+      "Character sheets and paper you can write on.",
+      "Requires Game Night and Zomboid Paper API."
+    ]
+  },
+  "game-night-spiffoTC": {
+    "brief": "Includes 22 trading cards from your favorite fast food restaurant!",
+    "features": [
+      "22 cards, based on the game's professions.",
+      "Found in Spiffo's restaurants and wherever games turn up.",
+      "Examine cards up close.",
+      "Requires Game Night."
+    ]
+  },
+  "Bard-To-The-Bone": {
+    "brief": "Bard-To-The-Bone is a Project Zomboid mod that lets players perform music using ABC notation, with support for all vanilla instruments and custom ones.",
+    "features": [
+      "Over 780 songs, with search, sorting and favorites.",
+      "More than 20 instruments, including pianos and drum kits.",
+      "Add songs in ABC notation, or convert MIDI files online.",
+      "Four performance skills that improve as you play.",
+      "Play in time with nearby friends as a band.",
+      "Music lifts moods, and attracts zombies."
+    ]
+  },
+  "big-bad-beavers-berserk": {
+    "brief": "Players will enter phases of rage. All combat related skills get set to 10 temporarily.",
+    "features": [
+      "Negative moodles are suppressed, but still accrue until it's over.",
+      "Sandbox options for how often, how long, and how bad the recoil is."
+    ]
+  },
+  "ZombiesDropGames": {
+    "brief": "Zombies will drop loot related to Game Night.",
+    "features": [
+      "Adds Game Night items to zombie loot, add-ons included.",
+      "Adjustable drop rate.",
+      "Choose which items can or can't appear.",
+      "Requires Game Night."
+    ]
+  },
+  "game-night-Yu-Spiff-oh": {
+    "brief": "Fast-paced trading card game where players summon creatures, cast spells, and set traps to outwit their opponents.",
+    "features": [
+      "Over 1,600 cards across five rarities.",
+      "Ten-card booster packs.",
+      "Prebuilt decks to find and play.",
+      "Examine cards up close.",
+      "Requires Game Night."
+    ]
+  },
+  "Carjacking": {
+    "brief": "Allow players to pull others from vehicles if the door is unlocked.",
+    "features": [
+      "Kicks out whoever is in the seat you're trying to enter.",
+      "Victims stumble and fall.",
+      "Respects PVP settings."
+    ]
+  },
+  "PZLastStandTogether": {
+    "brief": "A multiplayer adaption of Project Zomboid’s Last Stand mode.",
+    "features": [
+      "Works in singleplayer and multiplayer.",
+      "Defend a building you choose, or let the game pick one.",
+      "Earn money per kill and spend it at built-in shops.",
+      "High scores, spectator mode and respawn rules.",
+      "Configure wave size, timing and difficulty.",
+      "Rounds survive a server restart (B42)",
+      "Requires Shops and Traders; not meant for ongoing worlds."
+    ]
+  },
+  "NoDamageFromTrees": {
+    "brief": "No longer damage (clothes or self) from walking/jogging through trees.",
+    "features": [
+      "Animation based, no Lua.",
+      "Nothing to configure."
+    ]
+  },
+  "gameNight-covertNames": {
+    "brief": "Two rival handlers each have a new spy, and are tasked with introducing them to their fellow agents covertly.",
+    "features": [
+      "400 word tiles and 40 key cards.",
+      "Red and blue agents, civilians and an assassin.",
+      "Requires Game Night."
+    ]
+  },
+  "AutoEat": {
+    "brief": "Automatically eat (favorited) food.",
+    "features": [
+      "Food has to be favorited, and in your main inventory.",
+      "Won't eat more than you need.",
+      "Cans have to be opened beforehand."
+    ]
+  },
+  "gameNight-americana": {
+    "brief": "Add-On for GameNight. Tile-laying game with an Americana theme.",
+    "features": [
+      "72 illustrated tiles.",
+      "Five colors of playing pieces.",
+      "Score card included.",
+      "Requires Game Night."
+    ]
+  },
+  "pz-factionBanking": {
+    "brief": "Complementary mod to Shops and Traders, allows for factions to bank their money together.",
+    "features": [
+      "Pool money with your faction.",
+      "Earn interest over time.",
+      "Admins choose who can set up banks, and how many.",
+      "Requires Shops and Traders."
+    ]
+  },
+  "Vanilla-Weapons-Expanded": {
+    "brief": "Vanilla Items Weapon Conversion!",
+    "features": [
+      "Over 530 items turned into weapons.",
+      "24+ weapon profiles, from glass to heavy tools.",
+      "New hit/break sounds based on the material.",
+      "Starting a new game is highly recommended."
+    ]
+  },
+  "proximity-invites": {
+    "brief": "Players need to be with-in a specific range to accept faction/safe-house invitations.",
+    "features": [
+      "Applies to faction and safehouse invites.",
+      "Adjustable range, 10 tiles by default."
+    ]
+  },
+  "roll-command-plus": {
+    "brief": "Modified the vanilla /roll command to not require a dice.",
+    "features": [
+      "Use /roll, /rollall or /rollyell.",
+      "Any number and size of dice, such as 3d6 or 1d20.",
+      "Shows each result and the total.",
+      "Supports OmiChat and Roleplay Chat."
+    ]
+  },
+  "Aint-Trippin-Just-Sprintin": {
+    "brief": "Sprinting zombies no longer trip.",
+    "features": [
+      "Animation based, no Lua.",
+      "Nothing to configure."
+    ]
+  },
+  "Dynamic-Weapon-Endurance-Modifier": {
+    "brief": "Applies a dynamic endurance modifier based on weapon's weight.",
+    "features": [
+      "Heavier weapons cost more endurance.",
+      "Set minimum and maximum limits.",
+      "Add exceptions for items or whole categories."
+    ]
+  },
+  "containerLockout": {
+    "brief": "API for locking containers with set conditions.",
+    "features": [
+      "Block access with your own rules.",
+      "Covers opening, moving and dropping items.",
+      "Custom lock icon."
+    ]
+  }
+}

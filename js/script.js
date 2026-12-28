@@ -29,12 +29,19 @@ fetch(`github_stats_queue.json?t=${Date.now()}`)
     if (el) el.textContent = 'Data updated recently';
   });
 
+const briefsRequest = fetch(`mod_briefs.json?t=${Date.now()}`)
+  .then(r => r.ok ? r.json() : {})
+  .catch(() => ({}));
+
 fetch(`mods.json?t=${Date.now()}`)
   .then(r => {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
   })
-  .then(data => {
+  .then(async data => {
+    const briefs = await briefsRequest;
+    data.forEach(mod => Object.assign(mod, briefs[mod.repo_url.split('/').pop()]));
+
     const totalSubs = data.reduce((sum, mod) => sum + (mod.subs || 0), 0);
     const totalEl = document.getElementById('totalSubsCount');
     if (totalEl) totalEl.textContent = formatNumber(totalSubs);
@@ -160,12 +167,17 @@ function initModCarousel(mods) {
 
     const descEl = document.getElementById('modDescription');
     if (descEl) {
-      if (mod.github?.description) {
-        descEl.textContent = mod.github.description;
-        descEl.style.display = 'block';
-      } else {
-        descEl.style.display = 'none';
-      }
+      descEl.textContent = mod.brief || '';
+      descEl.style.display = mod.brief ? 'block' : 'none';
+    }
+
+    const featuresEl = document.getElementById('modFeatures');
+    if (featuresEl) {
+      featuresEl.replaceChildren(...(mod.features || []).map(feature => {
+        const item = document.createElement('li');
+        item.textContent = feature;
+        return item;
+      }));
     }
 
     const bgPreview = document.getElementById('bgModPreview');

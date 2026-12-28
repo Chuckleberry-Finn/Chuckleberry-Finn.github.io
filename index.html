@@ -46,6 +46,7 @@
         <div class="mod-links" id="modLinks">
           <div style="text-align: center; opacity: 0.5; padding: 2rem;">Loading mod data...</div>
         </div>
+        <ul class="mod-features" id="modFeatures"></ul>
         <div class="mod-video" id="modVideo"></div>
       </article>
 
@@ -81,6 +82,7 @@
             <div class="support-button">
               <script src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
               <script>kofiwidget2.init('Support me on Ko-fi', '#e8607a', 'Y8Y551NJ2'); kofiwidget2.draw();</script>
+              <button type="button" id="kofi-stop" title="Stop the floating buttons" aria-label="Stop the floating Ko-fi buttons">✕</button>
             </div>
           </div>
           <div class="support-link">
@@ -189,7 +191,9 @@
       const wrapper  = document.getElementById('kofi-flying-wrapper');
       const inner    = document.getElementById('kofi-flying-inner');
       const closeBtn = document.getElementById('kofi-flying-close');
-      if (!wrapper || !inner) return;
+      const stopBtn  = document.getElementById('kofi-stop');
+      const STOP_KEY = 'kofi_flying_stopped';
+      if (!wrapper || !inner || isStopped()) return;
 
       const SPEED         = 3.65;
       const SPEED_HOVER   = 0.8;
@@ -214,6 +218,8 @@
       function launch() {
         EVENTS.forEach(evt => document.removeEventListener(evt, resetTimer));
         wrapper.classList.add('active');
+        stopBtn.classList.add('active');
+        stopBtn.addEventListener('click', stopAll, { once: true });
 
         const startX = window.innerWidth  / 2 - 90;
         const startY = window.innerHeight / 2 - 30;
@@ -238,6 +244,19 @@
         closeBtn.addEventListener('click', e => { e.stopPropagation(); spawnClone(state); });
 
         if (!rafId) startLoop();
+      }
+
+      function isStopped() {
+        try { return sessionStorage.getItem(STOP_KEY) === 'true'; } catch (e) { return false; }
+      }
+
+      function stopAll() {
+        cancelAnimationFrame(rafId);
+        widgets.forEach(w => { if (w.el !== wrapper) w.el.remove(); });
+        widgets.length = 0;
+        wrapper.classList.remove('active');
+        stopBtn.classList.remove('active');
+        try { sessionStorage.setItem(STOP_KEY, 'true'); } catch (e) {}
       }
 
       // ── Build a fresh widget element (no DOM cloning) ─────
