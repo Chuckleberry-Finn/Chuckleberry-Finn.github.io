@@ -165,11 +165,9 @@
     ]
   },
   "aprilFoolsPZ2024": {
-    "brief": "Fixes all of your errors.* (*Only tested during the first week of April.)",
+    "brief": "Fixes all of your errors.",
     "features": [
-      "Does nothing for the rest of the year.",
-      "Only runs once per year.",
-      "Harmless, promise."
+      "Really"
     ]
   },
   "zone-api-chucked": {
